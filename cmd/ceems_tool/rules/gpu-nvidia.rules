@@ -17,25 +17,52 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
-{{- $gpuusagemetric := "DCGM_FI_DEV_GPU_UTIL" -}}
-{{- $usagefactor := 1 }}
-{{- if Contains .NVProfSeries "DCGM_FI_PROF_GR_ENGINE_ACTIVE" }}
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+{{- $gpuusagemetric := "" -}}
+{{- $usagefactor := 1 -}}
+{{- if Contains .NVProfSeries "DCGM_FI_PROF_GR_ENGINE_ACTIVE" -}}
 {{- $gpuusagemetric = "DCGM_FI_PROF_GR_ENGINE_ACTIVE" -}}
-{{- $usagefactor = 100 }}
-{{- end }}
+{{- $usagefactor = 100 -}}
+{{- else if Contains .NVProfSeries "DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO" -}}
+{{- $gpuusagemetric = "DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO" -}}
+{{- $usagefactor = 100 -}}
+{{- else if Contains .NVUtilSeries "DCGM_FI_DEV_GPU_UTIL" }}
+{{- $gpuusagemetric = "DCGM_FI_DEV_GPU_UTIL" -}}
+{{- $usagefactor = 1 -}}
+{{- else if Contains .NVUtilSeries "DCGM_FI_DEV_GPU_UTIL_RATIO" -}}
+{{- $gpuusagemetric = "DCGM_FI_DEV_GPU_UTIL_RATIO" -}}
+{{- $usagefactor = 100 -}}
+{{- end -}}
+{{"\n"}}
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             {{ printf $labelreplace $gpuusagemetric .GPUJob }} * {{$usagefactor}}
             * on (gpuuuid,gpuiid) group_right ()
             ceems_compute_unit_gpu_index_flag{job="{{.Job}}"}
 
+{{- $gpumemusedmetric := "" -}}
+{{- if Contains .NVUtilSeries "DCGM_FI_DEV_FB_USED" -}}
+{{- $gpumemusedmetric = "DCGM_FI_DEV_FB_USED" -}}
+{{- else if Contains .NVUtilSeries "DCGM_FI_DEV_FB_USED_BYTES" -}}
+{{- $gpumemusedmetric = "DCGM_FI_DEV_FB_USED_BYTES" -}}
+{{- end -}}
+{{- $gpumemfreemetric := "" -}}
+{{- if Contains .NVUtilSeries "DCGM_FI_DEV_FB_FREE" -}}
+{{- $gpumemfreemetric = "DCGM_FI_DEV_FB_FREE" -}}
+{{- else if Contains .NVUtilSeries "DCGM_FI_DEV_FB_FREE_BYTES" -}}
+{{- $gpumemfreemetric = "DCGM_FI_DEV_FB_FREE_BYTES" -}}
+{{- end -}}
+{{"\n"}}
       # GPU Memory Usage (%) by compute unit
       - record: uuid:ceems_gpu_memory_usage:ratio
         expr: |2
           (
-              {{ printf $labelreplace "DCGM_FI_DEV_FB_USED" .GPUJob }} * 100
+              {{ printf $labelreplace $gpumemusedmetric .GPUJob }} * 100
             /
-              ({{ printf $labelreplace "DCGM_FI_DEV_FB_USED" .GPUJob }} + {{ printf $labelreplace "DCGM_FI_DEV_FB_FREE" .GPUJob }})
+              ({{ printf $labelreplace $gpumemusedmetric .GPUJob }} + {{ printf $labelreplace $gpumemfreemetric .GPUJob }})
           )
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="{{.Job}}"}
@@ -44,6 +71,19 @@ groups:
       - record: dev:{{ .GPUPowerMetric }}:pue
         expr: {{.PUE}} * {{ printf $labelreplace .GPUPowerMetric .GPUJob }}
 
+{{- $gpuusmactive := "" -}}
+{{- if Contains .NVProfSeries "DCGM_FI_PROF_SM_ACTIVE" -}}
+{{- $gpuusmactive = "DCGM_FI_PROF_SM_ACTIVE" -}}
+{{- else if Contains .NVProfSeries "DCGM_FI_PROF_SM_UTIL_RATIO" -}}
+{{- $gpuusmactive = "DCGM_FI_PROF_SM_UTIL_RATIO" -}}
+{{- end -}}
+{{- $gpuusmocc := "" -}}
+{{- if Contains .NVProfSeries "DCGM_FI_PROF_SM_OCCUPANCY" -}}
+{{- $gpuusmocc = "DCGM_FI_PROF_SM_OCCUPANCY" -}}
+{{- else if Contains .NVProfSeries "DCGM_FI_PROF_SM_OCCUPANCY_RATIO" -}}
+{{- $gpuusmocc = "DCGM_FI_PROF_SM_OCCUPANCY_RATIO" -}}
+{{- end -}}
+{{"\n"}}
       # When profiling metrics are available, we split the total power consumed by physical
       # GPU among all MIG instances based on "effective" SM usage on each MIG instance. This
       # is estimated as TotalPower * number of SMs * Mean SM usage * SM Occupancy / sum(number of SMs * Mean SM usage * SM Occupancy)
@@ -52,13 +92,13 @@ groups:
       # available in that instance compared to total number of SMs being used in the physical GPU
       - record: uuid:ceems_gpu_power_watts:pue
         expr: |2
-{{- if and (Contains .NVProfSeries "DCGM_FI_PROF_SM_ACTIVE") (Contains .NVProfSeries "DCGM_FI_PROF_SM_OCCUPANCY") }}
+{{- if and (ne $gpuusmactive "") (ne $gpuusmocc "") }}
             (
               (
                 (
-                      {{ printf $labelreplace "DCGM_FI_PROF_SM_ACTIVE" .GPUJob }}
+                      {{ printf $labelreplace $gpuusmactive .GPUJob }}
                     * on (gpuuuid, gpuiid)
-                      {{ printf $labelreplace "DCGM_FI_PROF_SM_OCCUPANCY" .GPUJob }}
+                      {{ printf $labelreplace $gpuusmocc .GPUJob }}
                   * on (gpuuuid, gpuiid) group_right ()
                     ceems_compute_unit_gpu_sm_count{job="{{.Job}}"}
                 )
@@ -67,9 +107,9 @@ groups:
               (
                 sum by (gpuuuid) (
                     (
-                          {{ printf $labelreplace "DCGM_FI_PROF_SM_ACTIVE" .GPUJob }}
+                          {{ printf $labelreplace $gpuusmactive .GPUJob }}
                         * on (gpuuuid, gpuiid)
-                          {{ printf $labelreplace "DCGM_FI_PROF_SM_OCCUPANCY" .GPUJob }}
+                          {{ printf $labelreplace $gpuusmocc .GPUJob }}
                       * on (gpuuuid, gpuiid) group_right ()
                         ceems_compute_unit_gpu_sm_count{job="{{.Job}}"}
                     )
@@ -79,7 +119,7 @@ groups:
               )
             )
               * on (gpuuuid,gpuiid) group_left ()
-                dev:{{ .GPUPowerMetric }}:pue{job="{{.GPUJob}}"}
+                dev:{{.GPUPowerMetric}}:pue{job="{{.GPUJob}}"}
             * on (gpuuuid,gpuiid,uuid) group_right ()
               ceems_compute_unit_gpu_index_flag{job="{{.Job}}"}
 {{- else }}
@@ -89,14 +129,15 @@ groups:
               (sum by (gpuuuid) (ceems_compute_unit_gpu_sm_count{job="{{.Job}}"}) > 0)
           )
             * on (gpuuuid,gpuiid) group_left ()
-              dev:{{ .GPUPowerMetric }}:pue{job="{{.GPUJob}}"}
+              dev:{{.GPUPowerMetric}}:pue{job="{{.GPUJob}}"}
           * on (gpuuuid,gpuiid,uuid) group_right ()
             ceems_compute_unit_gpu_index_flag{job="{{.Job}}"}
-{{- end }}
-          
+{{- end -}}
+
 {{- $numproviders := len .Providers -}}
-{{- if gt $numproviders 0 }}
-{{ range $i, $v := .Providers }}
+{{- if gt $numproviders 0 -}}
+{{- range $i, $v := .Providers -}}
+{{"\n"}}
       # Total equivalent emissions rate (g/s) from GPU due to the power consumed by the compute unit's GPUs.
       # The equivalent emissions are estimated using emission factor from {{$v}} for country
       # {{$.CountryCode}}
@@ -136,25 +177,27 @@ groups:
 {{- end }}
 
       # Profiling metrics
-{{ range $i, $v := .NVProfSeries }}
+{{- range $i, $v := .NVProfSeries }}
 {{- $stringname := printf "%s" $v -}}
 {{- $splitname := Split $stringname "DCGM_FI_" -}}
-{{- $suffix := "ratio" }}
-{{- $factor := 100 }}
-{{- if IsSubString $stringname "BYTES" }}
-{{- $suffix = "rate" }}
-{{- $factor = 1 }}
-{{- end }}
+{{- $suffix := "ratio" -}}
+{{- $factor := 100 -}}
+{{- if IsSubString $stringname "BYTES" -}}
+{{- $suffix = "rate" -}}
+{{- $factor = 1 -}}
+{{- end -}}
 {{- $name := index $splitname 1 -}}
-{{- $namelower := $name | ToLower }}
-{{- $label := printf "uuid:ceems_gpu_%s:%s" $namelower $suffix }}
+{{- $namelower := $name | ToLower -}}
+{{- $label := printf "uuid:ceems_gpu_%s:%s" $namelower $suffix -}}
+{{"\n"}}
       - record: {{ $label }}
         expr: |2
           {{ printf $labelreplace $v $.GPUJob }} * {{$factor}}
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="{{$.Job}}"}
-{{ end }}
+{{- end -}}
 
+{{"\n"}}
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -164,26 +207,26 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="{{.GPUJob}}"})
+        expr: avg by (job) ({{$gpuusagemetric}}{job="{{.GPUJob}}"}) * {{$usagefactor}}
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
         expr: |2
           avg by (job) (
             (
-                DCGM_FI_DEV_FB_USED{job="{{.GPUJob}}"} * 100
+                {{$gpumemusedmetric}}{job="{{.GPUJob}}"} * 100
               /
-                (DCGM_FI_DEV_FB_USED{job="{{.GPUJob}}"} + DCGM_FI_DEV_FB_FREE{job="{{.GPUJob}}"})
+                ({{$gpumemusedmetric}}{job="{{.GPUJob}}"} + {{$gpumemfreemetric}}{job="{{.GPUJob}}"})
             )
           )
 
       # Total power usage (Watts) by GPUs on all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_power_watts:pue
-        expr: sum by (job)({{.PUE}} * DCGM_FI_DEV_POWER_USAGE_INSTANT{job="{{.GPUJob}}"})
+        expr: sum by (job)({{.PUE}} * {{.GPUPowerMetric}}{job="{{.GPUJob}}"})
 
 {{- $numproviders := len .Providers -}}
-{{- if gt $numproviders 0 }}
-
+{{- if gt $numproviders 0 -}}
+{{"\n"}}
       # Total equivalent emissions rate (g/s) due to the power consumed by GPUs on all ths hosts
       # in a Prometheus job accounting PUE value.
       # The equivalent emissions are estimated for country {{$.CountryCode}}

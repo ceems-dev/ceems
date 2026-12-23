@@ -1,0 +1,35 @@
+---
+
+global:
+  scrape_interval: 500ms
+  evaluation_interval: 1s
+
+
+rule_files:
+  - rules/*.rules
+
+# scrape configuration
+scrape_configs:
+  # CPU hosts with NVIDIA GPUs with IPMI available
+  - job_name: cpu-nvidia-ipmi
+    static_configs:
+      - targets: ["localhost:9010"]
+        labels:
+          instance: cpu-nvidia-ipmi-0:9010
+          hostname: cpu-nvidia-ipmi-0
+
+  # NVIDIA DCGM job for above hosts
+  - job_name: nvidia-gpu
+    static_configs:
+      - targets: ["localhost:9401"]
+        labels:
+          instance: cpu-nvidia-ipmi-0:9401
+          Hostname: cpu-nvidia-ipmi-0
+
+  # Emissions job
+  - job_name: emissions
+    static_configs:
+      - targets: ["localhost:9011"]
+        labels:
+          instance: compute-emissions:9011
+          hostname: compute-emissions
