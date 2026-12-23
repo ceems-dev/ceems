@@ -56,8 +56,6 @@ var (
 		crayPowerMetric,
 		hwmonPowerMetric,
 		emissionsMetric,
-		dcgmPowerMetric,
-		dcgmInstantPowerMetric,
 		amdSMIPowerMetric,
 		amdDevExporterPkgPowerMetric, // AMD metrics device exporter
 		"ceems_compute_unit_gpu_index_flag",
@@ -68,7 +66,33 @@ var (
 		"ceems_ebpf_egress_bytes_total",
 	}
 
-	nvidiaProfSeriesNames = []string{
+	// Compute and memory engine utilisation metrics
+	// New and legacy names.
+	dcgmUtilSeriesNames = []string{
+		// Legacy
+		"DCGM_FI_DEV_GPU_UTIL",
+		"DCGM_FI_DEV_FB_USED",
+		"DCGM_FI_DEV_FB_FREE",
+		// New
+		"DCGM_FI_DEV_GPU_UTIL_RATIO",
+		"DCGM_FI_DEV_FB_FREE_BYTES",
+		"DCGM_FI_DEV_FB_USED_BYTES",
+	}
+
+	// Always prioritise the instant metrics first before trying
+	// out averaged metrics.
+	// Try newer metric names first
+	// Ref: https://github.com/ceems-dev/ceems/issues/652
+	dcgmPowerSeriesNames = []string{
+		"DCGM_FI_DEV_BOARD_POWER_RAW_WATTS",
+		"DCGM_FI_DEV_POWER_USAGE_INSTANT",
+		"DCGM_FI_DEV_BOARD_POWER_WATTS",
+		"DCGM_FI_DEV_POWER_USAGE",
+	}
+
+	// Profiling metrics. New and legacy names.
+	dcgmProfSeriesNames = []string{
+		// Legacy
 		"DCGM_FI_PROF_SM_ACTIVE",
 		"DCGM_FI_PROF_SM_OCCUPANCY",
 		"DCGM_FI_PROF_GR_ENGINE_ACTIVE",
@@ -81,6 +105,15 @@ var (
 		"DCGM_FI_PROF_NVLINK_RX_BYTES",
 		"DCGM_FI_PROF_PCIE_TX_BYTES",
 		"DCGM_FI_PROF_PCIE_RX_BYTES",
+		// New
+		"DCGM_FI_PROF_SM_UTIL_RATIO",
+		"DCGM_FI_PROF_SM_OCCUPANCY_RATIO",
+		"DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO",
+		"DCGM_FI_PROF_TENSOR_UTIL_RATIO",
+		"DCGM_FI_PROF_FP64_UTIL_RATIO",
+		"DCGM_FI_PROF_FP32_UTIL_RATIO",
+		"DCGM_FI_PROF_FP16_UTIL_RATIO",
+		"DCGM_FI_PROF_DRAM_UTIL_RATIO",
 	}
 
 	amdDevProfSeriesNames = []string{
@@ -110,6 +143,7 @@ type gpuTemplateData struct {
 	powerMetric   string
 	metricPrefix  string
 	job           model.LabelValue
+	nvUtilSeries  model.LabelValues
 	nvProfSeries  model.LabelValues
 	amdProfSeries model.LabelValues
 }
@@ -160,6 +194,14 @@ func (t *rulesTemplateData) GPUJob() model.LabelValue {
 	}
 
 	return t.GPU.job
+}
+
+func (t *rulesTemplateData) NVUtilSeries() model.LabelValues {
+	if t.GPU == nil {
+		return nil
+	}
+
+	return t.GPU.nvUtilSeries
 }
 
 func (t *rulesTemplateData) NVProfSeries() model.LabelValues {
@@ -259,7 +301,9 @@ func CreatePromRecordingRules(
 	}
 
 	// Get necessary job meta data
-	series := append(seriesNames, append(nvidiaProfSeriesNames, amdDevProfSeriesNames...)...)
+	series := append(seriesNames, append(dcgmProfSeriesNames, amdDevProfSeriesNames...)...)
+	series = append(series, dcgmPowerSeriesNames...)
+	series = append(series, dcgmUtilSeriesNames...)
 
 	activeJobs, jobSeries, gpuJobMap, err := jobSeriesMetaData(ctx, api, stime, etime, series)
 	if err != nil {
@@ -269,8 +313,16 @@ func CreatePromRecordingRules(
 	}
 
 	// Assert prof series into model.Values
-	var nvProfSeries, amdProfSeries model.LabelValues
-	for _, s := range nvidiaProfSeriesNames {
+	var nvUtilSeries, nvPowerSeries, nvProfSeries, amdProfSeries model.LabelValues
+	for _, s := range dcgmUtilSeriesNames {
+		nvUtilSeries = append(nvUtilSeries, model.LabelValue(s))
+	}
+
+	for _, s := range dcgmPowerSeriesNames {
+		nvPowerSeries = append(nvPowerSeries, model.LabelValue(s))
+	}
+
+	for _, s := range dcgmProfSeriesNames {
 		nvProfSeries = append(nvProfSeries, model.LabelValue(s))
 	}
 
@@ -374,7 +426,7 @@ func CreatePromRecordingRules(
 		// Check if GPUs are present on the hosts and get GPU related template data if there
 		// is a GPU job corresponding to current job
 		if gpuJob, ok := gpuJobMap[job]; ok {
-			gpu, hostPowerQuery = gpuData(ctx, api, stime, etime, hostPowerQuery, job, gpuJob, nvProfSeries, amdProfSeries, jobSeries)
+			gpu, hostPowerQuery = gpuData(ctx, api, stime, etime, hostPowerQuery, job, gpuJob, nvUtilSeries, nvPowerSeries, nvProfSeries, amdProfSeries, jobSeries)
 		}
 
 		// Use a rate interval that is atleast 4 times of scrape interval
@@ -543,19 +595,16 @@ func jobSeriesMetaData(ctx context.Context, api v1.API, start time.Time, end tim
 	for _, cpuJob := range seriesJobs["ceems_compute_unit_gpu_index_flag"] {
 		// Look for NVIDIA GPU associations. First check for instant power metric and if
 		// it is not enabled, check for regular power metrics which is averaged
-		if gpuJobs, ok := seriesJobs[dcgmInstantPowerMetric]; ok {
-			for _, gpuJob := range gpuJobs {
-				// If job instances between CEEMS job and GPU job matches, we mark it as an association
-				if foundInstances := intersection(jobInstances[gpuJob], jobInstances[cpuJob]); len(foundInstances) > 0 {
-					gpuJobsMap[cpuJob] = gpuJob
+		for _, dcgmPowerMetric := range dcgmPowerSeriesNames {
+			if gpuJobs, ok := seriesJobs[model.LabelValue(dcgmPowerMetric)]; ok {
+				for _, gpuJob := range gpuJobs {
+					// If job instances between CEEMS job and GPU job matches, we mark it as an association
+					if foundInstances := intersection(jobInstances[gpuJob], jobInstances[cpuJob]); len(foundInstances) > 0 {
+						gpuJobsMap[cpuJob] = gpuJob
+					}
 				}
-			}
-		} else {
-			for _, gpuJob := range seriesJobs[dcgmPowerMetric] {
-				// If job instances between CEEMS job and GPU job matches, we mark it as an association
-				if foundInstances := intersection(jobInstances[gpuJob], jobInstances[cpuJob]); len(foundInstances) > 0 {
-					gpuJobsMap[cpuJob] = gpuJob
-				}
+
+				break
 			}
 		}
 
@@ -691,6 +740,8 @@ func gpuData(
 	hostPowerQuery string,
 	job model.LabelValue,
 	gpuJob model.LabelValue,
+	nvUtilSeries model.LabelValues,
+	nvPowerSeries model.LabelValues,
 	nvProfSeries model.LabelValues,
 	amdProfSeries model.LabelValues,
 	jobSeries map[model.LabelValue]model.LabelValues,
@@ -730,34 +781,12 @@ func gpuData(
 			`(%s - on (hostname) group_left () sum by (hostname) (label_replace(sum by (hostname) (%s{job="%s"}) / 1e6, "hostname", "$1", "instance","([^:]+):\\d+")))`,
 			hostPowerQuery, amdSMIPowerMetric, gpu.job,
 		)
-	case slices.Contains(jobSeries[gpu.job], dcgmInstantPowerMetric):
-		gpu.templateFile = "gpu-nvidia.rules"
-		gpu.powerMetric = dcgmInstantPowerMetric
-
-		// Host power query assuming GPU power is in host power
-		hostPowerOnlyQuery = fmt.Sprintf(
-			`(%s - on (hostname) group_left () sum by (hostname) (avg by (hostname,device) (label_replace(%s{job="%s"}, "hostname", "$1", "Hostname","(.+)"))))`,
-			hostPowerQuery, dcgmInstantPowerMetric, gpu.job,
-		)
-
-		// For NVIDIA GPUs check if prof metrics are available
-		gpu.nvProfSeries = intersection(jobSeries[gpu.job], nvProfSeries)
-	case slices.Contains(jobSeries[gpu.job], dcgmPowerMetric):
-		gpu.templateFile = "gpu-nvidia.rules"
-		gpu.powerMetric = dcgmPowerMetric
-
-		// Host power query assuming GPU power is in host power
-		hostPowerOnlyQuery = fmt.Sprintf(
-			`(%s - on (hostname) group_left () sum by (hostname) (avg by (hostname,device) (label_replace(%s{job="%s"}, "hostname", "$1", "Hostname","(.+)"))))`,
-			hostPowerQuery, dcgmPowerMetric, gpu.job,
-		)
-
-		// For NVIDIA GPUs check if prof metrics are available
-		gpu.nvProfSeries = intersection(jobSeries[gpu.job], nvProfSeries)
-	default:
+	case slices.ContainsFunc(jobSeries[gpu.job], func(s model.LabelValue) bool {
+		return strings.Contains(string(s), amdDevExporterPkgPowerMetric)
+	}):
 		gpu.templateFile = "gpu-amd-device-metrics.rules"
 
-		// Default case is that we are using AMD device metrics exporter. In this case, first we need
+		// Case is that we are using AMD device metrics exporter. In this case, first we need
 		// to figure out metric prefix if there is any
 		for _, metric := range jobSeries[gpu.job] {
 			if strings.Contains(string(metric), amdDevExporterPkgPowerMetric) {
@@ -783,6 +812,27 @@ func gpuData(
 
 		// For AMD GPUs check if prof metrics are available
 		gpu.amdProfSeries = intersection(jobSeries[gpu.job], amdProfSeriesPrefix)
+	default:
+		// Default case is for NVIDIA GPUs as there are more cases to check here
+		for _, nvPowerSeriesName := range nvPowerSeries {
+			if slices.Contains(jobSeries[gpu.job], nvPowerSeriesName) {
+				gpu.templateFile = "gpu-nvidia.rules"
+				gpu.powerMetric = string(nvPowerSeriesName)
+
+				// Host power query assuming GPU power is in host power
+				hostPowerOnlyQuery = fmt.Sprintf(
+					`(%s - on (hostname) group_left () sum by (hostname) (avg by (hostname,device) (label_replace(%s{job="%s"}, "hostname", "$1", "Hostname","(.+)"))))`,
+					hostPowerQuery, nvPowerSeriesName, gpu.job,
+				)
+
+				// For NVIDIA GPUs check if prof metrics are available and also
+				// legacy or new series names
+				gpu.nvUtilSeries = intersection(jobSeries[gpu.job], nvUtilSeries)
+				gpu.nvProfSeries = intersection(jobSeries[gpu.job], nvProfSeries)
+
+				break
+			}
+		}
 	}
 
 	// If host power series is cray, we dont need to check if GPU power is in host power

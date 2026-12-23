@@ -122,7 +122,7 @@ func (g *Grafana) TeamMembers(ctx context.Context, teamsIDs []string) ([]string,
 
 // teamMembersEndpoint returns the URL for fetching team members.
 func (g *Grafana) teamMembersEndpoint(teamID string) string {
-	return g.URL.JoinPath(fmt.Sprintf("/api/teams/%s/members", teamID)).String()
+	return g.URL.JoinPath("api", "teams", url.PathEscape(teamID), "members").String()
 }
 
 // teamMembers fetches team members from a given Grafana team.

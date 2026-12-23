@@ -2455,6 +2455,11 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             label_replace(label_replace(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="ipmi-nvidia-gpu"}, "gpuuuid", "$1", "UUID", "(.*)"), "gpuiid", "$1", "GPU_I_ID", "(.*)") * 100
@@ -2604,7 +2609,6 @@ groups:
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="cpu-ipmi-nvidia-gpu"}
 
-
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -2614,7 +2618,7 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="ipmi-nvidia-gpu"})
+        expr: avg by (job) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="ipmi-nvidia-gpu"}) * 100
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
@@ -2662,6 +2666,11 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             label_replace(label_replace(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="nvidia-gpu"}, "gpuuuid", "$1", "UUID", "(.*)"), "gpuiid", "$1", "GPU_I_ID", "(.*)") * 100
@@ -2811,7 +2820,6 @@ groups:
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="cpu-redfish-nvidia-gpu"}
 
-
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -2821,7 +2829,7 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="nvidia-gpu"})
+        expr: avg by (job) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="nvidia-gpu"}) * 100
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
@@ -5350,6 +5358,11 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             label_replace(label_replace(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="ipmi-nvidia-gpu"}, "gpuuuid", "$1", "UUID", "(.*)"), "gpuiid", "$1", "GPU_I_ID", "(.*)") * 100
@@ -5497,7 +5510,6 @@ groups:
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="cpu-ipmi-nvidia-gpu"}
 
-
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -5507,7 +5519,7 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="ipmi-nvidia-gpu"})
+        expr: avg by (job) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="ipmi-nvidia-gpu"}) * 100
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
@@ -5562,6 +5574,11 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             label_replace(label_replace(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="nvidia-gpu"}, "gpuuuid", "$1", "UUID", "(.*)"), "gpuiid", "$1", "GPU_I_ID", "(.*)") * 100
@@ -5709,7 +5726,6 @@ groups:
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="cpu-redfish-nvidia-gpu"}
 
-
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -5719,7 +5735,7 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="nvidia-gpu"})
+        expr: avg by (job) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="nvidia-gpu"}) * 100
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
@@ -8255,6 +8271,11 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             label_replace(label_replace(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="ipmi-nvidia-gpu"}, "gpuuuid", "$1", "UUID", "(.*)"), "gpuiid", "$1", "GPU_I_ID", "(.*)") * 100
@@ -8402,7 +8423,6 @@ groups:
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="cpu-ipmi-nvidia-gpu"}
 
-
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -8412,7 +8432,7 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="ipmi-nvidia-gpu"})
+        expr: avg by (job) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="ipmi-nvidia-gpu"}) * 100
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
@@ -8467,6 +8487,11 @@ groups:
       # when available
       # Ref: https://github.com/NVIDIA/DCGM/issues/64#issuecomment-1400811885
       # Ref: https://github.com/NVIDIA/DCGM/issues/80#issuecomment-1537603016
+      #
+      # Starting from DCGM-exporter 4.9, several metrics have been renamed and also
+      # changed the units.
+      # Ref: https://github.com/ceems-dev/ceems/issues/652
+
       - record: uuid:ceems_gpu_usage:ratio
         expr: |2
             label_replace(label_replace(DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="nvidia-gpu"}, "gpuuuid", "$1", "UUID", "(.*)"), "gpuiid", "$1", "GPU_I_ID", "(.*)") * 100
@@ -8614,7 +8639,6 @@ groups:
           * on (gpuuuid,gpuiid) group_right ()
           ceems_compute_unit_gpu_index_flag{job="cpu-redfish-nvidia-gpu"}
 
-
   # The following recording rules estimate the average GPU, GPU memory usages and
   # total GPU power and its equivalent emissions aggregared for all hosts 
   # per Prometheus job.
@@ -8624,7 +8648,7 @@ groups:
     rules:
       # Average GPU Usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_usage:avg
-        expr: avg by (job) (DCGM_FI_DEV_GPU_UTIL{job="nvidia-gpu"})
+        expr: avg by (job) (DCGM_FI_PROF_GR_ENGINE_ACTIVE{job="nvidia-gpu"}) * 100
 
       # Average GPU memory usage (%) for all hosts aggregated per Prometheus job
       - record: job:ceems_gpu_memory_usage:avg_ratio
