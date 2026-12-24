@@ -28,6 +28,7 @@ type Device struct {
 // DCGM collector.
 type dcgmCollector struct {
 	devices        []Device
+	version        string
 	gpuUtil        *prometheus.Desc
 	gpuMemFree     *prometheus.Desc
 	gpuMemUsed     *prometheus.Desc
@@ -51,7 +52,7 @@ func randFloat(minVal, maxVal float64) float64 {
 	return minVal + rand.Float64()*(maxVal-minVal)
 }
 
-func newDCGMCollector() *dcgmCollector {
+func newDCGMCollector(version string) *dcgmCollector {
 	devices := []Device{
 		{"0", "GPU-f124aa59-d406-d45b-9481-8fcd694e6c9e", "", "00000000:10:00.0"},
 		{"1", "GPU-61a65011-6571-a6d2-5ab8-66cbb6f7f9c3", "", "00000000:15:00.0"},
@@ -67,57 +68,134 @@ func newDCGMCollector() *dcgmCollector {
 		{"7", "GPU-6cc98505-fdde-461e-a93c-6935fba45a27", "", "00000000:89:00.0"},
 	}
 
+	if version == "pre-4.9" {
+		return &dcgmCollector{
+			devices: devices,
+			version: version,
+			gpuUtil: prometheus.NewDesc("DCGM_FI_DEV_GPU_UTIL",
+				"GPU utilization",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuMemUsed: prometheus.NewDesc("DCGM_FI_DEV_FB_USED",
+				"GPU memory used",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuMemFree: prometheus.NewDesc("DCGM_FI_DEV_FB_FREE",
+				"GPU memory free",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuPower: prometheus.NewDesc("DCGM_FI_DEV_POWER_USAGE",
+				"GPU power",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuPowerInst: prometheus.NewDesc("DCGM_FI_DEV_POWER_USAGE_INSTANT",
+				"GPU power",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuSMActive: prometheus.NewDesc("DCGM_FI_PROF_SM_ACTIVE",
+				"GPU SM active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuSMOcc: prometheus.NewDesc("DCGM_FI_PROF_SM_OCCUPANCY",
+				"GPU SM occupancy",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuGREngActive: prometheus.NewDesc("DCGM_FI_PROF_GR_ENGINE_ACTIVE",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuPipeActive: prometheus.NewDesc("DCGM_FI_PROF_PIPE_TENSOR_ACTIVE",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuFP64Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP64_ACTIVE",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuFP32Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP32_ACTIVE",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuFP16Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP16_ACTIVE",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuDRAMActive: prometheus.NewDesc("DCGM_FI_PROF_DRAM_ACTIVE",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuNVLTX: prometheus.NewDesc("DCGM_FI_PROF_NVLINK_TX_BYTES",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuNVLRX: prometheus.NewDesc("DCGM_FI_PROF_NVLINK_RX_BYTES",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuPCIeTX: prometheus.NewDesc("DCGM_FI_PROF_PCIE_TX_BYTES",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+			gpuPCIeRX: prometheus.NewDesc("DCGM_FI_PROF_PCIE_RX_BYTES",
+				"GPU GR engien active",
+				[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
+			),
+		}
+	}
+
+	// Good reference: https://github.com/NVIDIA/go-dcgm/blob/v1.4712.2/pkg/dcgm/const_fields.go
 	return &dcgmCollector{
 		devices: devices,
-		gpuUtil: prometheus.NewDesc("DCGM_FI_DEV_GPU_UTIL",
+		version: version,
+		gpuUtil: prometheus.NewDesc("DCGM_FI_DEV_GPU_UTIL_RATIO",
 			"GPU utilization",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuMemUsed: prometheus.NewDesc("DCGM_FI_DEV_FB_USED",
+		gpuMemUsed: prometheus.NewDesc("DCGM_FI_DEV_FB_USED_BYTES",
 			"GPU memory used",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuMemFree: prometheus.NewDesc("DCGM_FI_DEV_FB_FREE",
+		gpuMemFree: prometheus.NewDesc("DCGM_FI_DEV_FB_FREE_BYTES",
 			"GPU memory free",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuPower: prometheus.NewDesc("DCGM_FI_DEV_POWER_USAGE",
+		gpuPower: prometheus.NewDesc("DCGM_FI_DEV_BOARD_POWER_WATTS",
 			"GPU power",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuPowerInst: prometheus.NewDesc("DCGM_FI_DEV_POWER_USAGE_INSTANT",
+		gpuPowerInst: prometheus.NewDesc("DCGM_FI_DEV_BOARD_POWER_RAW_WATTS",
 			"GPU power",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuSMActive: prometheus.NewDesc("DCGM_FI_PROF_SM_ACTIVE",
+		gpuSMActive: prometheus.NewDesc("DCGM_FI_PROF_SM_UTIL_RATIO",
 			"GPU SM active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuSMOcc: prometheus.NewDesc("DCGM_FI_PROF_SM_OCCUPANCY",
+		gpuSMOcc: prometheus.NewDesc("DCGM_FI_PROF_SM_OCCUPANCY_RATIO",
 			"GPU SM occupancy",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuGREngActive: prometheus.NewDesc("DCGM_FI_PROF_GR_ENGINE_ACTIVE",
+		gpuGREngActive: prometheus.NewDesc("DCGM_FI_PROF_GR_ENGINE_UTIL_RATIO",
 			"GPU GR engien active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuPipeActive: prometheus.NewDesc("DCGM_FI_PROF_PIPE_TENSOR_ACTIVE",
+		gpuPipeActive: prometheus.NewDesc("DCGM_FI_PROF_TENSOR_UTIL_RATIO",
 			"GPU GR engien active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuFP64Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP64_ACTIVE",
+		gpuFP64Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP64_UTIL_RATIO",
 			"GPU GR engien active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuFP32Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP32_ACTIVE",
+		gpuFP32Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP32_UTIL_RATIO",
 			"GPU GR engien active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuFP16Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP16_ACTIVE",
+		gpuFP16Active: prometheus.NewDesc("DCGM_FI_PROF_PIPE_FP16_UTIL_RATIO",
 			"GPU GR engien active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
-		gpuDRAMActive: prometheus.NewDesc("DCGM_FI_PROF_DRAM_ACTIVE",
+		gpuDRAMActive: prometheus.NewDesc("DCGM_FI_PROF_DRAM_UTIL_RATIO",
 			"GPU GR engien active",
 			[]string{"Hostname", "UUID", "GPU_I_ID", "device", "gpu", "pci_bus_id", "modelName"}, nil,
 		),
@@ -184,20 +262,39 @@ func (collector *dcgmCollector) Collect(ch chan<- prometheus.Metric) {
 	}
 
 	for _, dev := range collector.devices {
-		ch <- prometheus.MustNewConstMetric(
-			collector.gpuUtil, prometheus.GaugeValue, 100*rand.Float64(), "host", dev.UUID, dev.IID,
-			"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
-		)
+		// In versions < 4.9, certain values are percentages and >= 4.9 those values became
+		// ratios
+		if collector.version == "pre-4.9" {
+			ch <- prometheus.MustNewConstMetric(
+				collector.gpuUtil, prometheus.GaugeValue, 100*rand.Float64(), "host", dev.UUID, dev.IID,
+				"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
+			)
 
-		ch <- prometheus.MustNewConstMetric(
-			collector.gpuMemUsed, prometheus.GaugeValue, 100*rand.Float64(), "host", dev.UUID, dev.IID,
-			"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
-		)
+			ch <- prometheus.MustNewConstMetric(
+				collector.gpuMemUsed, prometheus.GaugeValue, 100*rand.Float64(), "host", dev.UUID, dev.IID,
+				"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
+			)
 
-		ch <- prometheus.MustNewConstMetric(
-			collector.gpuMemFree, prometheus.GaugeValue, 100*rand.Float64(), "host", dev.UUID, dev.IID,
-			"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
-		)
+			ch <- prometheus.MustNewConstMetric(
+				collector.gpuMemFree, prometheus.GaugeValue, 100*rand.Float64(), "host", dev.UUID, dev.IID,
+				"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
+			)
+		} else {
+			ch <- prometheus.MustNewConstMetric(
+				collector.gpuUtil, prometheus.GaugeValue, rand.Float64(), "host", dev.UUID, dev.IID,
+				"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
+			)
+
+			ch <- prometheus.MustNewConstMetric(
+				collector.gpuMemUsed, prometheus.GaugeValue, 1024*1024*100*rand.Float64(), "host", dev.UUID, dev.IID,
+				"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
+			)
+
+			ch <- prometheus.MustNewConstMetric(
+				collector.gpuMemFree, prometheus.GaugeValue, 1024*1024*100*rand.Float64(), "host", dev.UUID, dev.IID,
+				"nvidia"+dev.ID, dev.ID, dev.PCIAddr, "NVIDIA A100 80GiB",
+			)
+		}
 
 		ch <- prometheus.MustNewConstMetric(
 			collector.gpuPower, prometheus.GaugeValue, powerUsage[dev.ID], "host", dev.UUID, dev.IID,
@@ -564,8 +661,8 @@ func (collector *amdDeviceMetricsCollector) Collect(ch chan<- prometheus.Metric)
 	}
 }
 
-func dcgmExporter(ctx context.Context) {
-	dcgm := newDCGMCollector()
+func dcgmExporter(ctx context.Context, version string, port string) {
+	dcgm := newDCGMCollector(version)
 	dcgmRegistry := prometheus.NewRegistry()
 	dcgmRegistry.MustRegister(dcgm)
 
@@ -574,7 +671,7 @@ func dcgmExporter(ctx context.Context) {
 
 	// Start server
 	server := &http.Server{
-		Addr:              ":9400",
+		Addr:              port,
 		ReadHeaderTimeout: 3 * time.Second,
 		Handler:           mux,
 	}
@@ -674,9 +771,15 @@ func main() {
 		maxAMDGPUPower = 500.0
 	}
 
-	if slices.Contains(args, "dcgm") {
+	if slices.Contains(args, "dcgm-pre-4.9") {
 		go func() {
-			dcgmExporter(ctx)
+			dcgmExporter(ctx, "pre-4.9", ":9400")
+		}()
+	}
+
+	if slices.Contains(args, "dcgm-post-4.9") {
+		go func() {
+			dcgmExporter(ctx, "post-4.9", ":9401")
 		}()
 	}
 
