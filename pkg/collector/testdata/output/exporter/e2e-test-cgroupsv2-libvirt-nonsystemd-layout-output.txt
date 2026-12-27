@@ -74,16 +74,41 @@ ceems_compute_unit_memory_cache_bytes{cgrouphostname="",hostname="testhost-1",ma
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+# HELP ceems_compute_unit_memory_oom_kills_count Processes terminated by the kernel Out-Of-Memory (OOM) killer count
+# TYPE ceems_compute_unit_memory_oom_kills_count gauge
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+# HELP ceems_compute_unit_memory_pgmajfault_count Total number of major page faults requiring disk I/O
+# TYPE ceems_compute_unit_memory_pgmajfault_count gauge
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
 # HELP ceems_compute_unit_memory_psi_seconds Total memory PSI in seconds
 # TYPE ceems_compute_unit_memory_psi_seconds gauge
 ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
 ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
 ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+# HELP ceems_compute_unit_memory_refault_anon_count Total number of previously swapped-out anonymous pages faulted back into memory.
+# TYPE ceems_compute_unit_memory_refault_anon_count gauge
+ceems_compute_unit_memory_refault_anon_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_refault_anon_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_refault_anon_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+# HELP ceems_compute_unit_memory_refault_file_count Total number of previously evicted file-backed pages faulted back into memory
+# TYPE ceems_compute_unit_memory_refault_file_count gauge
+ceems_compute_unit_memory_refault_file_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_refault_file_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_refault_file_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
 # HELP ceems_compute_unit_memory_rss_bytes Memory RSS used in bytes
 # TYPE ceems_compute_unit_memory_rss_bytes gauge
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 6.54708736e+08
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 6.46729728e+08
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 6.57104896e+08
+# HELP ceems_compute_unit_memory_shmem_bytes Memory used by shared memory (shmem) and tmpfs filesystems
+# TYPE ceems_compute_unit_memory_shmem_bytes gauge
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
 # HELP ceems_compute_unit_memory_total_bytes Memory total in bytes
 # TYPE ceems_compute_unit_memory_total_bytes gauge
 ceems_compute_unit_memory_total_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 1.6042172416e+10
@@ -94,11 +119,6 @@ ceems_compute_unit_memory_total_bytes{cgrouphostname="",hostname="testhost-1",ma
 ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 6.57096704e+08
 ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 6.49310208e+08
 ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 6.59488768e+08
-# HELP ceems_compute_unit_memsw_fail_count Swap fail count
-# TYPE ceems_compute_unit_memsw_fail_count gauge
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
 # HELP ceems_compute_unit_memsw_total_bytes Swap total in bytes
 # TYPE ceems_compute_unit_memsw_total_bytes gauge
 ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 1.6042172416e+10

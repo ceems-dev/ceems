@@ -38,8 +38,16 @@ var (
 		"collector.k8s.kubelet-podresources-socket.file",
 		"Path to the kubelet pod-resources socket file",
 	).Default("/var/lib/kubelet/pod-resources/kubelet.sock").String()
+	k8sCollectExtendedMemoryStats = CEEMSExporterApp.Flag(
+		"collector.k8s.memory.extended",
+		"Enables collection of extended memory metrics (default: disabled)",
+	).Default("false").Bool()
 	k8sCollectPSIStats = CEEMSExporterApp.Flag(
 		"collector.k8s.psi-metrics",
+		"Enables collection of PSI metrics (default: disabled)",
+	).Default("false").Bool()
+	k8sCollectRDMAStats = CEEMSExporterApp.Flag(
+		"collector.k8s.rdma-metrics",
 		"Enables collection of PSI metrics (default: disabled)",
 	).Default("false").Bool()
 )
@@ -90,9 +98,10 @@ func NewK8sCollector(logger *slog.Logger) (Collector, error) {
 
 	// Set cgroup options
 	opts := cgroupOpts{
-		collectPSIStats:     *k8sCollectPSIStats,
-		collectSwapMemStats: true,
-		collectBlockIOStats: true,
+		collectPSIStats:         *k8sCollectPSIStats,
+		collectExtendedMemStats: *k8sCollectExtendedMemoryStats,
+		collectBlockIOStats:     true,
+		collectRDMAStats:        *k8sCollectRDMAStats,
 	}
 
 	// Start new instance of cgroupCollector

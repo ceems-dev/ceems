@@ -73,6 +73,28 @@ ceems_compute_unit_memory_fail_count{cgrouphostname="host0",hostname="testhost-1
 ceems_compute_unit_memory_fail_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 0
+# HELP ceems_compute_unit_memory_oom_kills_count Processes terminated by the kernel Out-Of-Memory (OOM) killer count
+# TYPE ceems_compute_unit_memory_oom_kills_count gauge
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009248"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009249"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009250"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 0
+# HELP ceems_compute_unit_memory_pgmajfault_count Total number of major page faults requiring disk I/O
+# TYPE ceems_compute_unit_memory_pgmajfault_count gauge
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009248"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009249"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009250"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 33
 # HELP ceems_compute_unit_memory_rss_bytes Memory RSS used in bytes
 # TYPE ceems_compute_unit_memory_rss_bytes gauge
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 1.0407936e+07
@@ -84,6 +106,17 @@ ceems_compute_unit_memory_rss_bytes{cgrouphostname="host0",hostname="testhost-1"
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 1.0407936e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 1.0407936e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 1.0407936e+07
+# HELP ceems_compute_unit_memory_shmem_bytes Memory used by shared memory (shmem) and tmpfs filesystems
+# TYPE ceems_compute_unit_memory_shmem_bytes gauge
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009248"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009249"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009250"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 0
 # HELP ceems_compute_unit_memory_total_bytes Memory total in bytes
 # TYPE ceems_compute_unit_memory_total_bytes gauge
 ceems_compute_unit_memory_total_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 2.01362030592e+11
@@ -106,6 +139,39 @@ ceems_compute_unit_memory_used_bytes{cgrouphostname="host0",hostname="testhost-1
 ceems_compute_unit_memory_used_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 4.0194048e+07
 ceems_compute_unit_memory_used_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 4.0194048e+07
 ceems_compute_unit_memory_used_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 4.0194048e+07
+# HELP ceems_compute_unit_memsw_fail_count Swap fail count
+# TYPE ceems_compute_unit_memsw_fail_count gauge
+ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009248"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009249"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009250"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 0
+ceems_compute_unit_memsw_fail_count{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 0
+# HELP ceems_compute_unit_memsw_total_bytes Swap total in bytes
+# TYPE ceems_compute_unit_memsw_total_bytes gauge
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009248"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009249"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009250"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 9.223372036854772e+18
+ceems_compute_unit_memsw_total_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 9.223372036854772e+18
+# HELP ceems_compute_unit_memsw_used_bytes Swap used in bytes
+# TYPE ceems_compute_unit_memsw_used_bytes gauge
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009248"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009249"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="host0",hostname="testhost-1",manager="slurm",uuid="2009250"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009248"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009249"} 4.032512e+07
+ceems_compute_unit_memsw_used_bytes{cgrouphostname="host1",hostname="testhost-1",manager="slurm",uuid="3009250"} 4.032512e+07
 # HELP ceems_compute_unit_rdma_hca_handles Current number of RDMA HCA handles
 # TYPE ceems_compute_unit_rdma_hca_handles gauge
 ceems_compute_unit_rdma_hca_handles{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009248"} 479
@@ -122,18 +188,18 @@ ceems_compute_unit_rdma_hca_handles{cgrouphostname="host1",device="hfi1_1",hostn
 ceems_compute_unit_rdma_hca_handles{cgrouphostname="host1",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="3009248"} 2479
 # HELP ceems_compute_unit_rdma_hca_objects Current number of RDMA HCA objects
 # TYPE ceems_compute_unit_rdma_hca_objects gauge
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009248"} 479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009249"} 289
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="1009248"} 1479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="1009248"} 2479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009248"} 479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009249"} 289
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="2009248"} 1479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="2009248"} 2479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009248"} 479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009249"} 289
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="3009248"} 1479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="3009248"} 2479
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009248"} 340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009249"} 1000
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="1009248"} 1340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="1009248"} 2340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009248"} 340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009249"} 1000
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="2009248"} 1340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host0",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="2009248"} 2340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009248"} 340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009249"} 1000
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="3009248"} 1340
+ceems_compute_unit_rdma_hca_objects{cgrouphostname="host1",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="3009248"} 2340
 # HELP ceems_compute_units Total number of jobs
 # TYPE ceems_compute_units gauge
 ceems_compute_units{hostname="testhost-1",manager="slurm"} 9

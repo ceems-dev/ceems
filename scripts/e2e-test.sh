@@ -595,6 +595,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v1" \
         --collector.slurm \
+        --collector.slurm.memory.extended \
+        --collector.slurm.rdma-metrics \
         --collector.slurm.gres-config-file="pkg/collector/testdata/gres.conf" \
         --collector.gpu.type="nvidia" \
         --collector.gpu.nvidia-smi-path="pkg/collector/testdata/nvidia-smi" \
@@ -640,6 +642,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v2" \
         --collector.slurm \
+        --collector.slurm.memory.extended \
+        --collector.slurm.rdma-metrics \
         --collector.slurm.gres-config-file="pkg/collector/testdata/gres.conf" \
         --collector.gpu.type="nvidia" \
         --collector.gpu.nvidia-smi-path="pkg/collector/testdata/nvidia-smi" \
@@ -753,6 +757,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v2" \
         --collector.slurm \
+        --collector.slurm.memory.extended \
+        --collector.slurm.rdma-metrics \
         --collector.gpu.type="amd" \
         --collector.gpu.rocm-smi-path="pkg/collector/testdata/rocm-smi" \
         --collector.slurm.swap.memory.metrics \
@@ -777,6 +783,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v1" \
         --collector.lsf \
+        --collector.lsf.memory.extended \
+        --collector.lsf.rdma-metrics \
         --collector.gpu.type="nvidia" \
         --collector.gpu.nvidia-smi-path="pkg/collector/testdata/nvidia-smi" \
         --collector.lsf.bjobs-path="pkg/collector/testdata/bjobs" \
@@ -798,6 +806,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v2" \
         --collector.lsf \
+        --collector.lsf.memory.extended \
+        --collector.lsf.rdma-metrics \
         --collector.gpu.type="nvidia" \
         --collector.gpu.nvidia-smi-path="pkg/collector/testdata/nvidia-smi" \
         --collector.lsf.bjobs-path="pkg/collector/testdata/bjobs" \
@@ -822,6 +832,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v1" \
         --collector.libvirt \
+        --collector.libvirt.memory.extended \
+        --collector.libvirt.rdma-metrics \
         --collector.gpu.type="nvidia" \
         --collector.gpu.nvidia-smi-path="pkg/collector/testdata/nvidia-smi" \
         --collector.libvirt.xml-dir="pkg/collector/testdata/qemu" \
@@ -844,6 +856,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v2" \
         --collector.libvirt \
+        --collector.libvirt.memory.extended \
+        --collector.libvirt.rdma-metrics \
         --collector.gpu.type="nvidia" \
         --collector.gpu.nvidia-smi-path="pkg/collector/testdata/nvidia-smi" \
         --collector.libvirt.xml-dir="pkg/collector/testdata/qemu" \
@@ -894,6 +908,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v1" \
         --collector.k8s \
+        --collector.k8s.memory.extended \
+        --collector.k8s.rdma-metrics \
         --collector.k8s.kube-config-file="pkg/collector/testdata/k8s/kubeconfig.yml" \
         --collector.k8s.kubelet-socket-file="${CEEMS_KUBELET_SOCKET_DIR}/nvidia/kubelet.sock" \
         --collector.gpu.type="nvidia" \
@@ -914,6 +930,8 @@ then
         --path.procfs="pkg/collector/testdata/proc" \
         --collector.cgroups.force-version="v2" \
         --collector.k8s \
+        --collector.k8s.memory.extended \
+        --collector.k8s.rdma-metrics \
         --collector.k8s.kube-config-file="pkg/collector/testdata/k8s/kubeconfig.yml" \
         --collector.k8s.kubelet-socket-file="${CEEMS_KUBELET_SOCKET_DIR}/amd/kubelet.sock" \
         --collector.gpu.type="amd" \

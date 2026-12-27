@@ -134,8 +134,10 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
-replace github.com/grafana/pyroscope/ebpf => github.com/ceems-dev/pyroscope/ebpf v0.4.12-0.20260907155142-b0d0b2f6973b
+replace github.com/grafana/pyroscope/ebpf => github.com/ceems-dev/pyroscope/ebpf v0.4.12-0.20261221195354-5c838864ff30
 
-replace github.com/go-openapi/testify/v2/assert/yaml => github.com/go-openapi/testify/enable/yaml/v2 v2.5.1
+// replace github.com/go-openapi/testify/v2/assert/yaml => github.com/go-openapi/testify/enable/yaml/v2 v2.5.1
 
 replace github.com/swaggo/http-swagger/v2 => github.com/ceems-dev/http-swagger/v2 v2.1.0
+
+replace github.com/containerd/cgroups/v3 v3.1.3 => github.com/mahendrapaipuri/cgroups/v3 v3.0.0-20261227104335-7b0cdaa2bec3

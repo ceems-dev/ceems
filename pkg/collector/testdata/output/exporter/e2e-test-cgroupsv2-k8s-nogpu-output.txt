@@ -3,7 +3,11 @@
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="loop2",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 443392
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 2.932736e+06
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 217088
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 0
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6c22124f-e9a7-450b-8915-9bf3e0716d78"} 0
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6d06282c-0377-4527-9a0f-9968bc9c4102"} 274432
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="7a303ecc-ce90-4d0c-bb56-49d6bdad19f7"} 0
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="964d7f07-f686-4ddc-991b-719febfba554"} 0
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 7.313408e+07
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 16384
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 135168
@@ -12,12 +16,17 @@ ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostnam
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="loop2",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 13
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 49
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 5
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 0
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6c22124f-e9a7-450b-8915-9bf3e0716d78"} 0
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6d06282c-0377-4527-9a0f-9968bc9c4102"} 7
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="7a303ecc-ce90-4d0c-bb56-49d6bdad19f7"} 0
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="964d7f07-f686-4ddc-991b-719febfba554"} 0
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 1347
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 1
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 11
 # HELP ceems_compute_unit_blkio_write_total_bytes Total block IO write bytes
 # TYPE ceems_compute_unit_blkio_write_total_bytes gauge
+ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="loop2",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 0
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 57344
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 12288
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 12288
@@ -30,6 +39,7 @@ ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostna
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 61440
 # HELP ceems_compute_unit_blkio_write_total_requests Total block IO write requests
 # TYPE ceems_compute_unit_blkio_write_total_requests gauge
+ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="loop2",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 0
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 14
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 3
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 3
@@ -88,18 +98,6 @@ ceems_compute_unit_memory_cache_bytes{cgrouphostname="",hostname="testhost-1",ma
 ceems_compute_unit_memory_cache_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 5.6500224e+07
 ceems_compute_unit_memory_cache_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 106496
 ceems_compute_unit_memory_cache_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 159744
-# HELP ceems_compute_unit_memory_fail_count Memory fail count
-# TYPE ceems_compute_unit_memory_fail_count gauge
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6c22124f-e9a7-450b-8915-9bf3e0716d78"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6d06282c-0377-4527-9a0f-9968bc9c4102"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="7a303ecc-ce90-4d0c-bb56-49d6bdad19f7"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="964d7f07-f686-4ddc-991b-719febfba554"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 0
 # HELP ceems_compute_unit_memory_rss_bytes Memory RSS used in bytes
 # TYPE ceems_compute_unit_memory_rss_bytes gauge
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 2.494464e+06
@@ -136,42 +134,6 @@ ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",man
 ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 1.58875648e+08
 ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 3.387392e+06
 ceems_compute_unit_memory_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 1.1505664e+07
-# HELP ceems_compute_unit_memsw_fail_count Swap fail count
-# TYPE ceems_compute_unit_memsw_fail_count gauge
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6c22124f-e9a7-450b-8915-9bf3e0716d78"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6d06282c-0377-4527-9a0f-9968bc9c4102"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="7a303ecc-ce90-4d0c-bb56-49d6bdad19f7"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="964d7f07-f686-4ddc-991b-719febfba554"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 0
-ceems_compute_unit_memsw_fail_count{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 0
-# HELP ceems_compute_unit_memsw_total_bytes Swap total in bytes
-# TYPE ceems_compute_unit_memsw_total_bytes gauge
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6c22124f-e9a7-450b-8915-9bf3e0716d78"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6d06282c-0377-4527-9a0f-9968bc9c4102"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="7a303ecc-ce90-4d0c-bb56-49d6bdad19f7"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="964d7f07-f686-4ddc-991b-719febfba554"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 1.6042172416e+10
-ceems_compute_unit_memsw_total_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 1.6042172416e+10
-# HELP ceems_compute_unit_memsw_used_bytes Swap used in bytes
-# TYPE ceems_compute_unit_memsw_used_bytes gauge
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="3a61e77f-1538-476b-8231-5af9eed40fdc"} 45056
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="483168fc-b347-4aa2-a9fa-9e3d220ba4c5"} 0
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6232f0c5-57fa-409a-b026-0919f60e24a6"} 0
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6c22124f-e9a7-450b-8915-9bf3e0716d78"} 0
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="6d06282c-0377-4527-9a0f-9968bc9c4102"} 36864
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="7a303ecc-ce90-4d0c-bb56-49d6bdad19f7"} 0
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="964d7f07-f686-4ddc-991b-719febfba554"} 36864
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="9e524754-b3df-44e2-bb72-1fa05a9119ee"} 0
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="c316ac07-9b95-4d1f-9f54-8138d2058f7a"} 0
-ceems_compute_unit_memsw_used_bytes{cgrouphostname="",hostname="testhost-1",manager="k8s",uuid="d3240201-ca7a-4bf0-944f-f788edc0e433"} 40960
 # HELP ceems_compute_units Total number of jobs
 # TYPE ceems_compute_units gauge
 ceems_compute_units{hostname="testhost-1",manager="k8s"} 10

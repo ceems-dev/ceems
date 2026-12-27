@@ -1,8 +1,3 @@
-# HELP ceems_compute_unit_cpu_psi_seconds Total CPU PSI in seconds
-# TYPE ceems_compute_unit_cpu_psi_seconds gauge
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 0
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 0
 # HELP ceems_compute_unit_cpu_system_seconds_total Total job CPU system seconds
 # TYPE ceems_compute_unit_cpu_system_seconds_total counter
 ceems_compute_unit_cpu_system_seconds_total{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0.31
@@ -44,16 +39,26 @@ ceems_compute_unit_memory_cache_bytes{cgrouphostname="",hostname="testhost-1",ma
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 0
-# HELP ceems_compute_unit_memory_psi_seconds Total memory PSI in seconds
-# TYPE ceems_compute_unit_memory_psi_seconds gauge
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 0
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 0
+# HELP ceems_compute_unit_memory_oom_kills_count Processes terminated by the kernel Out-Of-Memory (OOM) killer count
+# TYPE ceems_compute_unit_memory_oom_kills_count gauge
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 0
+# HELP ceems_compute_unit_memory_pgmajfault_count Total number of major page faults requiring disk I/O
+# TYPE ceems_compute_unit_memory_pgmajfault_count gauge
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 0
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 0
 # HELP ceems_compute_unit_memory_rss_bytes Memory RSS used in bytes
 # TYPE ceems_compute_unit_memory_rss_bytes gauge
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 1.007616e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 1.0428416e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 1.0420224e+07
+# HELP ceems_compute_unit_memory_shmem_bytes Memory used by shared memory (shmem) and tmpfs filesystems
+# TYPE ceems_compute_unit_memory_shmem_bytes gauge
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009249"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009250"} 0
 # HELP ceems_compute_unit_memory_total_bytes Memory total in bytes
 # TYPE ceems_compute_unit_memory_total_bytes gauge
 ceems_compute_unit_memory_total_bytes{cgrouphostname="",hostname="testhost-1",manager="lsf",uuid="1009248"} 9.223372036854772e+18

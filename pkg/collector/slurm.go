@@ -34,9 +34,13 @@ var (
 		"collector.slurm.swap.memory.metrics",
 		"Enables collection of swap memory metrics (default: disabled)",
 	).Default("false").Hidden().Bool()
-	slurmCollectSwapMemoryStats = CEEMSExporterApp.Flag(
+	slurmCollectSwapMemoryStatsDepre2 = CEEMSExporterApp.Flag(
 		"collector.slurm.swap-memory-metrics",
 		"Enables collection of swap memory metrics (default: disabled)",
+	).Default("false").Hidden().Bool()
+	slurmCollectExtendedMemoryStats = CEEMSExporterApp.Flag(
+		"collector.slurm.memory.extended",
+		"Enables collection of extended memory metrics (default: disabled)",
 	).Default("false").Bool()
 	slurmCollectPSIStatsDepre = CEEMSExporterApp.Flag(
 		"collector.slurm.psi.metrics",
@@ -45,6 +49,10 @@ var (
 	slurmCollectPSIStats = CEEMSExporterApp.Flag(
 		"collector.slurm.psi-metrics",
 		"Enables collection of PSI metrics (default: disabled)",
+	).Default("false").Bool()
+	slurmCollectRDMAStats = CEEMSExporterApp.Flag(
+		"collector.slurm.rdma-metrics",
+		"Enables collection of RDMA metrics (default: disabled)",
 	).Default("false").Bool()
 
 	// slurm opts.
@@ -99,8 +107,8 @@ func NewSlurmCollector(logger *slog.Logger) (Collector, error) {
 		logger.Warn("flag --collector.slurm.psi.metrics has been deprecated. Use --collector.slurm.psi-metrics instead")
 	}
 
-	if *slurmCollectSwapMemoryStatsDepre {
-		logger.Warn("flag --collector.slurm.swap.memory.metrics has been deprecated. Use --collector.slurm.swap-memory-metrics instead")
+	if *slurmCollectSwapMemoryStatsDepre || *slurmCollectSwapMemoryStatsDepre2 {
+		logger.Warn("flags --collector.slurm.swap.memory.metrics and --collector.slurm.swap-memory-metrics have been deprecated. Use --collector.slurm.memory.extended instead")
 	}
 
 	// Get SLURM's cgroup details
@@ -115,9 +123,10 @@ func NewSlurmCollector(logger *slog.Logger) (Collector, error) {
 
 	// Set cgroup options
 	opts := cgroupOpts{
-		collectSwapMemStats: *slurmCollectSwapMemoryStatsDepre || *slurmCollectSwapMemoryStats,
-		collectPSIStats:     *slurmCollectPSIStatsDepre || *slurmCollectPSIStats,
-		collectBlockIOStats: false, // SLURM does not support blkio controller.
+		collectExtendedMemStats: *slurmCollectSwapMemoryStatsDepre || *slurmCollectSwapMemoryStatsDepre2 || *slurmCollectExtendedMemoryStats,
+		collectPSIStats:         *slurmCollectPSIStatsDepre || *slurmCollectPSIStats,
+		collectRDMAStats:        *slurmCollectRDMAStats,
+		collectBlockIOStats:     false, // SLURM does not support blkio controller.
 	}
 
 	// Start new instance of cgroupCollector
