@@ -28,13 +28,21 @@ const (
 // CLI opts.
 var (
 	// cgroup opts.
-	lsfCollectSwapMemoryStats = CEEMSExporterApp.Flag(
+	lsfCollectSwapMemoryStatsDepre = CEEMSExporterApp.Flag(
 		"collector.lsf.swap-memory-metrics",
 		"Enables collection of swap memory metrics (default: disabled)",
+	).Default("false").Hidden().Bool()
+	lsfCollectExtendedMemoryStats = CEEMSExporterApp.Flag(
+		"collector.lsf.memory.extended",
+		"Enables collection of extended memory metrics (default: disabled)",
 	).Default("false").Bool()
 	lsfCollectPSIStats = CEEMSExporterApp.Flag(
 		"collector.lsf.psi-metrics",
 		"Enables collection of PSI metrics (default: disabled)",
+	).Default("false").Bool()
+	lsfCollectRDMAStats = CEEMSExporterApp.Flag(
+		"collector.lsf.rdma-metrics",
+		"Enables collection of RDMA metrics (default: disabled)",
 	).Default("false").Bool()
 )
 
@@ -82,6 +90,11 @@ func init() {
 
 // NewLSFCollector returns a new Collector exposing a summary of cgroups.
 func NewLSFCollector(logger *slog.Logger) (Collector, error) {
+	// Log deprecattion notices
+	if *lsfCollectSwapMemoryStatsDepre {
+		logger.Warn("flag --collector.lsf.swap-memory-metrics has been deprecated. Use --collector.lsf.memory.extended instead")
+	}
+
 	// Check if bjobs binary is available on PATH
 	bjobsExePath, err := lookupSmiCmd(*bjobsPath, "bjobs")
 	if err != nil {
@@ -102,9 +115,10 @@ func NewLSFCollector(logger *slog.Logger) (Collector, error) {
 
 	// Set cgroup options
 	opts := cgroupOpts{
-		collectSwapMemStats: *lsfCollectSwapMemoryStats,
-		collectPSIStats:     *lsfCollectPSIStats,
-		collectBlockIOStats: false, // LSF does not support blkio controller.
+		collectExtendedMemStats: *lsfCollectSwapMemoryStatsDepre || *lsfCollectExtendedMemoryStats,
+		collectPSIStats:         *lsfCollectPSIStats,
+		collectRDMAStats:        *lsfCollectRDMAStats,
+		collectBlockIOStats:     false, // LSF does not support blkio controller.
 	}
 
 	// Start new instance of cgroupCollector

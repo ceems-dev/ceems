@@ -792,71 +792,106 @@ func (c *cgroupManager) discover() ([]cgroup, error) {
 	return cgroups, nil
 }
 
+type cpuMetrics struct {
+	cpuUser   *float64
+	cpuSystem *float64
+	cpuTotal  *float64
+	cpus      *int
+}
+
+type memoryMetrics struct {
+	memoryRSS   *float64
+	memoryCache *float64
+	memoryUsed  *float64
+	memoryTotal *float64
+}
+
+type extendedMemoryMetrics struct {
+	memswUsed             *float64
+	memswTotal            *float64
+	memswFailCount        *float64
+	memoryFailCount       *float64
+	memoryShMem           *float64
+	memOOMKillsTotal      *float64
+	memPgMajFaults        *float64
+	memWorksetRefaultFile *float64
+	memWorksetRefaultAnon *float64
+}
+
+type psiMetrics struct {
+	cpuPressure    *float64
+	memoryPressure *float64
+	blkioPressure  *float64
+}
+
+type blkioMetrics struct {
+	blkioReadBytes  map[string]*float64
+	blkioWriteBytes map[string]*float64
+	blkioReadReqs   map[string]*float64
+	blkioWriteReqs  map[string]*float64
+}
+
+type rdmaMetrics struct {
+	rdmaHCAHandles map[string]*float64
+	rdmaHCAObjects map[string]*float64
+}
+
 // cgMetric contains metrics returned by cgroup.
 type cgMetric struct {
-	cgroup          cgroup
-	cpuUser         float64
-	cpuSystem       float64
-	cpuTotal        float64
-	cpus            int
-	cpuPressure     float64
-	memoryRSS       float64
-	memoryCache     float64
-	memoryUsed      float64
-	memoryTotal     float64
-	memoryFailCount float64
-	memswUsed       float64
-	memswTotal      float64
-	memswFailCount  float64
-	memoryPressure  float64
-	blkioReadBytes  map[string]float64
-	blkioWriteBytes map[string]float64
-	blkioReadReqs   map[string]float64
-	blkioWriteReqs  map[string]float64
-	blkioPressure   float64
-	rdmaHCAHandles  map[string]float64
-	rdmaHCAObjects  map[string]float64
-	err             bool
+	cgroup                cgroup
+	cpuMetrics            *cpuMetrics
+	memoryMetrics         *memoryMetrics
+	extendedMemoryMetrics *extendedMemoryMetrics
+	blkioMetrics          *blkioMetrics
+	rdmaMetrics           *rdmaMetrics
+	psiMetrics            *psiMetrics
+	err                   bool
 }
 
 // cgroupCollector collects cgroup metrics for different resource managers.
 type cgroupCollector struct {
-	logger            *slog.Logger
-	cgroupManager     *cgroupManager
-	opts              cgroupOpts
-	hostname          string
-	hostMemInfo       map[string]float64
-	blockDevices      map[string]string
-	numCgs            *prometheus.Desc
-	cgCPUUser         *prometheus.Desc
-	cgCPUSystem       *prometheus.Desc
-	cgCPUs            *prometheus.Desc
-	cgCPUPressure     *prometheus.Desc
-	cgMemoryRSS       *prometheus.Desc
-	cgMemoryCache     *prometheus.Desc
-	cgMemoryUsed      *prometheus.Desc
-	cgMemoryTotal     *prometheus.Desc
-	cgMemoryFailCount *prometheus.Desc
-	cgMemswUsed       *prometheus.Desc
-	cgMemswTotal      *prometheus.Desc
-	cgMemswFailCount  *prometheus.Desc
-	cgMemoryPressure  *prometheus.Desc
-	cgBlkioReadBytes  *prometheus.Desc
-	cgBlkioWriteBytes *prometheus.Desc
-	cgBlkioReadReqs   *prometheus.Desc
-	cgBlkioWriteReqs  *prometheus.Desc
-	cgBlkioPressure   *prometheus.Desc
-	cgRDMAHCAHandles  *prometheus.Desc
-	cgRDMAHCAObjects  *prometheus.Desc
-	cgGPUFlag         *prometheus.Desc
-	cgGPUNumSMs       *prometheus.Desc
-	collectError      *prometheus.Desc
+	logger                       *slog.Logger
+	cgroupManager                *cgroupManager
+	opts                         cgroupOpts
+	hostname                     string
+	hostMemInfo                  map[string]float64
+	blockDevices                 map[string]string
+	numCgs                       *prometheus.Desc
+	cgCPUUser                    *prometheus.Desc
+	cgCPUSystem                  *prometheus.Desc
+	cgCPUs                       *prometheus.Desc
+	cgCPUPressure                *prometheus.Desc
+	cgMemoryRSS                  *prometheus.Desc
+	cgMemoryCache                *prometheus.Desc
+	cgMemoryShmem                *prometheus.Desc
+	cgMemoryUsed                 *prometheus.Desc
+	cgMemoryTotal                *prometheus.Desc
+	cgMemoryFailCount            *prometheus.Desc
+	cgMemswUsed                  *prometheus.Desc
+	cgMemswTotal                 *prometheus.Desc
+	cgMemswFailCount             *prometheus.Desc
+	cgMemOOMKillsTotal           *prometheus.Desc
+	cgMemPgMajFaultsTotal        *prometheus.Desc
+	cgMemWorksetRefaultFileTotal *prometheus.Desc
+	cgMemWorksetRefaultAnonTotal *prometheus.Desc
+	cgMemoryPressure             *prometheus.Desc
+	cgBlkioReadBytes             *prometheus.Desc
+	cgBlkioWriteBytes            *prometheus.Desc
+	cgBlkioReadReqs              *prometheus.Desc
+	cgBlkioWriteReqs             *prometheus.Desc
+	cgBlkioPressure              *prometheus.Desc
+	cgRDMAHCAHandles             *prometheus.Desc
+	cgRDMAHCAObjects             *prometheus.Desc
+	cgGPUFlag                    *prometheus.Desc
+	cgGPUNumSMs                  *prometheus.Desc
+	collectError                 *prometheus.Desc
 }
 
 type cgroupOpts struct {
-	collectSwapMemStats bool
-	collectBlockIOStats bool
-	collectPSIStats     bool
+	collectExtendedMemStats bool
+	collectBlockIOStats     bool
+	collectPSIStats         bool
+	collectRDMAStats        bool
 }
 
 // NewCgroupCollector returns a new cgroupCollector exposing a summary of cgroups.
@@ -943,6 +978,12 @@ func NewCgroupCollector(logger *slog.Logger, cgManager *cgroupManager, opts cgro
 			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
 			nil,
 		),
+		cgMemoryShmem: prometheus.NewDesc(
+			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memory_shmem_bytes"),
+			"Memory used by shared memory (shmem) and tmpfs filesystems",
+			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
+			nil,
+		),
 		cgMemoryUsed: prometheus.NewDesc(
 			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memory_used_bytes"),
 			"Memory used in bytes",
@@ -976,6 +1017,30 @@ func NewCgroupCollector(logger *slog.Logger, cgManager *cgroupManager, opts cgro
 		cgMemswFailCount: prometheus.NewDesc(
 			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memsw_fail_count"),
 			"Swap fail count",
+			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
+			nil,
+		),
+		cgMemOOMKillsTotal: prometheus.NewDesc(
+			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memory_oom_kills_count"),
+			"Processes terminated by the kernel Out-Of-Memory (OOM) killer count",
+			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
+			nil,
+		),
+		cgMemPgMajFaultsTotal: prometheus.NewDesc(
+			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memory_pgmajfault_count"),
+			"Total number of major page faults requiring disk I/O",
+			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
+			nil,
+		),
+		cgMemWorksetRefaultAnonTotal: prometheus.NewDesc(
+			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memory_refault_anon_count"),
+			"Total number of previously swapped-out anonymous pages faulted back into memory.",
+			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
+			nil,
+		),
+		cgMemWorksetRefaultFileTotal: prometheus.NewDesc(
+			prometheus.BuildFQName(Namespace, genericSubsystem, "unit_memory_refault_file_count"),
+			"Total number of previously evicted file-backed pages faulted back into memory",
 			[]string{"manager", "hostname", "cgrouphostname", "uuid"},
 			nil,
 		),
@@ -1053,80 +1118,95 @@ func (c *cgroupCollector) Update(ch chan<- prometheus.Metric, cgroups []cgroup, 
 	// Fetch metrics
 	metrics := c.update(cgroups)
 
+	emit := func(desc *prometheus.Desc, valType prometheus.ValueType, val *float64, labels ...string) {
+		if val == nil {
+			return
+		}
+
+		ch <- prometheus.MustNewConstMetric(desc, valType, *val, labels...)
+	}
+
 	// First send num jobs on the current host
 	ch <- prometheus.MustNewConstMetric(c.numCgs, prometheus.GaugeValue, float64(len(metrics)), c.cgroupManager.name, c.hostname)
 
 	// Send metrics of each cgroup
 	for _, m := range metrics {
 		if m.err {
-			ch <- prometheus.MustNewConstMetric(c.collectError, prometheus.GaugeValue, float64(1), c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.collectError, prometheus.GaugeValue, new(float64(1)), c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 		}
 
 		// CPU stats
-		ch <- prometheus.MustNewConstMetric(c.cgCPUUser, prometheus.CounterValue, m.cpuUser, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+		if m.cpuMetrics != nil {
+			emit(c.cgCPUUser, prometheus.CounterValue, m.cpuMetrics.cpuUser, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-		ch <- prometheus.MustNewConstMetric(c.cgCPUSystem, prometheus.CounterValue, m.cpuSystem, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgCPUSystem, prometheus.CounterValue, m.cpuMetrics.cpuSystem, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-		ch <- prometheus.MustNewConstMetric(c.cgCPUs, prometheus.GaugeValue, float64(m.cpus)/milliCPUtoCPU, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgCPUs, prometheus.GaugeValue, new(float64(*m.cpuMetrics.cpus)/milliCPUtoCPU), c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+		}
 
 		// Memory stats
-		ch <- prometheus.MustNewConstMetric(c.cgMemoryRSS, prometheus.GaugeValue, m.memoryRSS, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+		if m.memoryMetrics != nil {
+			emit(c.cgMemoryRSS, prometheus.GaugeValue, m.memoryMetrics.memoryRSS, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-		ch <- prometheus.MustNewConstMetric(c.cgMemoryCache, prometheus.GaugeValue, m.memoryCache, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemoryCache, prometheus.GaugeValue, m.memoryMetrics.memoryCache, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-		ch <- prometheus.MustNewConstMetric(c.cgMemoryUsed, prometheus.GaugeValue, m.memoryUsed, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemoryUsed, prometheus.GaugeValue, m.memoryMetrics.memoryUsed, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-		ch <- prometheus.MustNewConstMetric(c.cgMemoryTotal, prometheus.GaugeValue, m.memoryTotal, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemoryTotal, prometheus.GaugeValue, m.memoryMetrics.memoryTotal, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+		}
 
-		ch <- prometheus.MustNewConstMetric(c.cgMemoryFailCount, prometheus.GaugeValue, m.memoryFailCount, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+		// Extended memory stats
+		if c.opts.collectExtendedMemStats && m.extendedMemoryMetrics != nil {
+			emit(c.cgMemoryFailCount, prometheus.GaugeValue, m.extendedMemoryMetrics.memoryFailCount, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-		// Memory swap stats
-		if c.opts.collectSwapMemStats {
-			ch <- prometheus.MustNewConstMetric(c.cgMemswUsed, prometheus.GaugeValue, m.memswUsed, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemoryShmem, prometheus.GaugeValue, m.extendedMemoryMetrics.memoryShMem, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-			ch <- prometheus.MustNewConstMetric(c.cgMemswTotal, prometheus.GaugeValue, m.memswTotal, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemswUsed, prometheus.GaugeValue, m.extendedMemoryMetrics.memswUsed, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-			ch <- prometheus.MustNewConstMetric(c.cgMemswFailCount, prometheus.GaugeValue, m.memswFailCount, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemswTotal, prometheus.GaugeValue, m.extendedMemoryMetrics.memswTotal, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+
+			emit(c.cgMemswFailCount, prometheus.GaugeValue, m.extendedMemoryMetrics.memswFailCount, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+
+			emit(c.cgMemOOMKillsTotal, prometheus.GaugeValue, m.extendedMemoryMetrics.memOOMKillsTotal, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+
+			emit(c.cgMemPgMajFaultsTotal, prometheus.GaugeValue, m.extendedMemoryMetrics.memPgMajFaults, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+
+			emit(c.cgMemWorksetRefaultAnonTotal, prometheus.GaugeValue, m.extendedMemoryMetrics.memWorksetRefaultAnon, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+
+			emit(c.cgMemWorksetRefaultFileTotal, prometheus.GaugeValue, m.extendedMemoryMetrics.memWorksetRefaultFile, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 		}
 
 		// Block IO stats
-		if c.opts.collectBlockIOStats {
-			for device := range m.blkioReadBytes {
-				if v, ok := m.blkioReadBytes[device]; ok && v > 0 {
-					ch <- prometheus.MustNewConstMetric(c.cgBlkioReadBytes, prometheus.GaugeValue, v, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
-				}
+		if c.opts.collectBlockIOStats && m.blkioMetrics != nil {
+			for device := range m.blkioMetrics.blkioReadBytes {
+				emit(c.cgBlkioReadBytes, prometheus.GaugeValue, m.blkioMetrics.blkioReadBytes[device], c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
 
-				if v, ok := m.blkioWriteBytes[device]; ok && v > 0 {
-					ch <- prometheus.MustNewConstMetric(c.cgBlkioWriteBytes, prometheus.GaugeValue, v, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
-				}
+				emit(c.cgBlkioWriteBytes, prometheus.GaugeValue, m.blkioMetrics.blkioWriteBytes[device], c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
 
-				if v, ok := m.blkioReadReqs[device]; ok && v > 0 {
-					ch <- prometheus.MustNewConstMetric(c.cgBlkioReadReqs, prometheus.GaugeValue, v, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
-				}
+				emit(c.cgBlkioReadReqs, prometheus.GaugeValue, m.blkioMetrics.blkioReadReqs[device], c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
 
-				if v, ok := m.blkioWriteReqs[device]; ok && v > 0 {
-					ch <- prometheus.MustNewConstMetric(c.cgBlkioWriteReqs, prometheus.GaugeValue, v, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
-				}
+				emit(c.cgBlkioWriteReqs, prometheus.GaugeValue, m.blkioMetrics.blkioWriteReqs[device], c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
 			}
 		}
 
 		// PSI stats
-		if c.opts.collectPSIStats {
-			ch <- prometheus.MustNewConstMetric(c.cgCPUPressure, prometheus.GaugeValue, m.cpuPressure, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+		// Export values only if enabled and they are enabled on kernel as well
+		if c.opts.collectPSIStats && m.psiMetrics != nil {
+			emit(c.cgCPUPressure, prometheus.GaugeValue, m.psiMetrics.cpuPressure, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 
-			ch <- prometheus.MustNewConstMetric(c.cgMemoryPressure, prometheus.GaugeValue, m.memoryPressure, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+			emit(c.cgMemoryPressure, prometheus.GaugeValue, m.psiMetrics.memoryPressure, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
+
+			emit(c.cgMemoryPressure, prometheus.GaugeValue, m.psiMetrics.blkioPressure, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid)
 		}
 
 		// RDMA stats
-		for device, handles := range m.rdmaHCAHandles {
-			if handles > 0 {
-				ch <- prometheus.MustNewConstMetric(c.cgRDMAHCAHandles, prometheus.GaugeValue, handles, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
+		if c.opts.collectRDMAStats && m.rdmaMetrics != nil {
+			for device, handles := range m.rdmaMetrics.rdmaHCAHandles {
+				emit(c.cgRDMAHCAHandles, prometheus.GaugeValue, handles, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
 			}
-		}
 
-		for device, objects := range m.rdmaHCAHandles {
-			if objects > 0 {
-				ch <- prometheus.MustNewConstMetric(c.cgRDMAHCAObjects, prometheus.GaugeValue, objects, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
+			for device, objects := range m.rdmaMetrics.rdmaHCAObjects {
+				emit(c.cgRDMAHCAObjects, prometheus.GaugeValue, objects, c.cgroupManager.name, c.hostname, m.cgroup.hostname, m.cgroup.uuid, device)
 			}
 		}
 	}
@@ -1453,70 +1533,96 @@ func (c *cgroupCollector) statsV1(cgrp cgroup) cgMetric {
 	// Get CPU stats
 	if stats.GetCPU() != nil {
 		if stats.GetCPU().GetUsage() != nil {
-			metric.cpuUser = float64(stats.GetCPU().GetUsage().GetUser()) / 1000000000.0
-			metric.cpuSystem = float64(stats.GetCPU().GetUsage().GetKernel()) / 1000000000.0
-			metric.cpuTotal = float64(stats.GetCPU().GetUsage().GetTotal()) / 1000000000.0
+			metric.cpuMetrics = &cpuMetrics{
+				cpuUser:   new(float64(stats.GetCPU().GetUsage().GetUser()) / 1000000000.0),
+				cpuSystem: new(float64(stats.GetCPU().GetUsage().GetKernel()) / 1000000000.0),
+				cpuTotal:  new(float64(stats.GetCPU().GetUsage().GetTotal()) / 1000000000.0),
+			}
 		}
 	}
 
 	ncpus, err := c.getCPUs(path, cgrp.ncpus)
 	if err == nil {
-		metric.cpus = ncpus
+		if metric.cpuMetrics != nil {
+			metric.cpuMetrics.cpus = &ncpus
+		} else {
+			metric.cpuMetrics = &cpuMetrics{
+				cpus: &ncpus,
+			}
+		}
 	}
 
 	// Get memory stats
 	if stats.GetMemory() != nil {
-		metric.memoryRSS = float64(stats.GetMemory().GetTotalRSS())
-		metric.memoryCache = float64(stats.GetMemory().GetTotalCache())
+		metric.memoryMetrics = &memoryMetrics{
+			memoryRSS:   new(float64(stats.GetMemory().GetTotalRSS())),
+			memoryCache: new(float64(stats.GetMemory().GetTotalCache())),
+		}
 
 		if stats.GetMemory().GetUsage() != nil {
-			metric.memoryUsed = float64(stats.GetMemory().GetUsage().GetUsage())
+			metric.memoryMetrics.memoryUsed = new(float64(stats.GetMemory().GetUsage().GetUsage()))
 			// If memory usage limit is set as "max", cgroups lib will set it to
 			// math.MaxUint64. Here we replace it with total system memory
 			if stats.GetMemory().GetUsage().GetLimit() == math.MaxUint64 && c.hostMemInfo["MemTotal_bytes"] > 0 {
-				metric.memoryTotal = c.hostMemInfo["MemTotal_bytes"]
+				metric.memoryMetrics.memoryTotal = new(c.hostMemInfo["MemTotal_bytes"])
 			} else {
-				metric.memoryTotal = float64(stats.GetMemory().GetUsage().GetLimit())
+				metric.memoryMetrics.memoryTotal = new(float64(stats.GetMemory().GetUsage().GetLimit()))
 			}
-
-			metric.memoryFailCount = float64(stats.GetMemory().GetUsage().GetFailcnt())
 		}
 
 		if stats.GetMemory().GetSwap() != nil {
-			metric.memswUsed = float64(stats.GetMemory().GetSwap().GetUsage())
+			metric.extendedMemoryMetrics = &extendedMemoryMetrics{
+				memswUsed:       new(float64(stats.GetMemory().GetSwap().GetUsage())),
+				memoryFailCount: new(float64(stats.GetMemory().GetUsage().GetFailcnt())),
+				memoryShMem:     new(float64(stats.GetMemory().GetShMem())),
+				memPgMajFaults:  new(float64(stats.GetMemory().GetTotalPgMajFault())),
+			}
 			// If memory usage limit is set as "max", cgroups lib will set it to
 			// math.MaxUint64. Here we replace it with total system memory
 			if stats.GetMemory().GetSwap().GetLimit() == math.MaxUint64 {
 				switch {
 				case c.hostMemInfo["SwapTotal_bytes"] > 0:
-					metric.memswTotal = c.hostMemInfo["SwapTotal_bytes"]
+					metric.extendedMemoryMetrics.memswTotal = new(c.hostMemInfo["SwapTotal_bytes"])
 				case c.hostMemInfo["MemTotal_bytes"] > 0:
-					metric.memswTotal = c.hostMemInfo["MemTotal_bytes"]
+					metric.extendedMemoryMetrics.memswTotal = new(c.hostMemInfo["MemTotal_bytes"])
 				default:
-					metric.memswTotal = float64(stats.GetMemory().GetSwap().GetLimit())
+					metric.extendedMemoryMetrics.memswTotal = new(float64(stats.GetMemory().GetSwap().GetLimit()))
 				}
 			} else {
-				metric.memswTotal = float64(stats.GetMemory().GetSwap().GetLimit())
+				metric.extendedMemoryMetrics.memswTotal = new(float64(stats.GetMemory().GetSwap().GetLimit()))
 			}
 
-			metric.memswFailCount = float64(stats.GetMemory().GetSwap().GetFailcnt())
+			metric.extendedMemoryMetrics.memswFailCount = new(float64(stats.GetMemory().GetSwap().GetFailcnt()))
+		}
+	}
+
+	if stats.GetMemoryOomControl() != nil {
+		oomKills := float64(stats.GetMemoryOomControl().GetOomKill())
+		if metric.extendedMemoryMetrics != nil {
+			metric.extendedMemoryMetrics.memOOMKillsTotal = &oomKills
+		} else {
+			metric.extendedMemoryMetrics = &extendedMemoryMetrics{
+				memOOMKillsTotal: &oomKills,
+			}
 		}
 	}
 
 	// Get block IO stats
-	if stats.GetBlkio() != nil {
-		metric.blkioReadBytes = make(map[string]float64)
-		metric.blkioReadReqs = make(map[string]float64)
-		metric.blkioWriteBytes = make(map[string]float64)
-		metric.blkioWriteReqs = make(map[string]float64)
+	if stats.GetBlkio() != nil && (len(stats.GetBlkio().GetIoServiceBytesRecursive()) > 0 || len(stats.GetBlkio().GetIoServicedRecursive()) > 0) {
+		metric.blkioMetrics = &blkioMetrics{
+			blkioReadBytes:  make(map[string]*float64),
+			blkioReadReqs:   make(map[string]*float64),
+			blkioWriteBytes: make(map[string]*float64),
+			blkioWriteReqs:  make(map[string]*float64),
+		}
 
 		for _, stat := range stats.GetBlkio().GetIoServiceBytesRecursive() {
 			devName := c.blockDevices[fmt.Sprintf("%d:%d", stat.GetMajor(), stat.GetMinor())]
 
 			if stat.GetOp() == readOp {
-				metric.blkioReadBytes[devName] = float64(stat.GetValue())
+				metric.blkioMetrics.blkioReadBytes[devName] = new(float64(stat.GetValue()))
 			} else if stat.GetOp() == writeOp {
-				metric.blkioWriteBytes[devName] = float64(stat.GetValue())
+				metric.blkioMetrics.blkioWriteBytes[devName] = new(float64(stat.GetValue()))
 			}
 		}
 
@@ -1524,21 +1630,23 @@ func (c *cgroupCollector) statsV1(cgrp cgroup) cgMetric {
 			devName := c.blockDevices[fmt.Sprintf("%d:%d", stat.GetMajor(), stat.GetMinor())]
 
 			if stat.GetOp() == readOp {
-				metric.blkioReadReqs[devName] = float64(stat.GetValue())
+				metric.blkioMetrics.blkioReadReqs[devName] = new(float64(stat.GetValue()))
 			} else if stat.GetOp() == writeOp {
-				metric.blkioWriteReqs[devName] = float64(stat.GetValue())
+				metric.blkioMetrics.blkioWriteReqs[devName] = new(float64(stat.GetValue()))
 			}
 		}
 	}
 
 	// Get RDMA metrics if available
-	if stats.GetRdma() != nil {
-		metric.rdmaHCAHandles = make(map[string]float64)
-		metric.rdmaHCAObjects = make(map[string]float64)
+	if stats.GetRdma() != nil && len(stats.GetRdma().GetCurrent()) > 0 {
+		metric.rdmaMetrics = &rdmaMetrics{
+			rdmaHCAHandles: make(map[string]*float64),
+			rdmaHCAObjects: make(map[string]*float64),
+		}
 
 		for _, device := range stats.GetRdma().GetCurrent() {
-			metric.rdmaHCAHandles[device.GetDevice()] = float64(device.GetHcaHandles())
-			metric.rdmaHCAObjects[device.GetDevice()] = float64(device.GetHcaObjects())
+			metric.rdmaMetrics.rdmaHCAHandles[device.GetDevice()] = new(float64(device.GetHcaHandles()))
+			metric.rdmaMetrics.rdmaHCAObjects[device.GetDevice()] = new(float64(device.GetHcaObjects()))
 		}
 	}
 
@@ -1584,87 +1692,126 @@ func (c *cgroupCollector) statsV2(cgrp cgroup) cgMetric {
 
 	// Get CPU stats
 	if stats.GetCPU() != nil {
-		metric.cpuUser = float64(stats.GetCPU().GetUserUsec()) / 1000000.0
-		metric.cpuSystem = float64(stats.GetCPU().GetSystemUsec()) / 1000000.0
-		metric.cpuTotal = float64(stats.GetCPU().GetUsageUsec()) / 1000000.0
+		metric.cpuMetrics = &cpuMetrics{
+			cpuUser:   new(float64(stats.GetCPU().GetUserUsec()) / 1000000.0),
+			cpuSystem: new(float64(stats.GetCPU().GetSystemUsec()) / 1000000.0),
+			cpuTotal:  new(float64(stats.GetCPU().GetUsageUsec()) / 1000000.0),
+		}
 
 		if stats.GetCPU().GetPSI() != nil {
-			metric.cpuPressure = float64(stats.GetCPU().GetPSI().GetFull().GetTotal()) / 1000000.0
+			metric.psiMetrics = &psiMetrics{
+				cpuPressure: new(float64(stats.GetCPU().GetPSI().GetFull().GetTotal()) / 1000000.0),
+			}
 		}
 	}
 
 	ncpus, err := c.getCPUs(path, cgrp.ncpus)
 	if err == nil {
-		metric.cpus = ncpus
+		if metric.cpuMetrics != nil {
+			metric.cpuMetrics.cpus = &ncpus
+		} else {
+			metric.cpuMetrics = &cpuMetrics{
+				cpus: &ncpus,
+			}
+		}
 	}
 
 	// Get memory stats
 	// cgroups2 does not expose swap memory events. So we dont set memswFailCount
 	if stats.GetMemory() != nil {
-		metric.memoryUsed = float64(stats.GetMemory().GetUsage())
+		metric.memoryMetrics = &memoryMetrics{
+			memoryUsed: new(float64(stats.GetMemory().GetUsage())),
+		}
 		// If memory usage limit is set as "max", cgroups lib will set it to
 		// math.MaxUint64. Here we replace it with total system memory
 		if stats.GetMemory().GetUsageLimit() == math.MaxUint64 && c.hostMemInfo["MemTotal_bytes"] > 0 {
-			metric.memoryTotal = c.hostMemInfo["MemTotal_bytes"]
+			metric.memoryMetrics.memoryTotal = new(c.hostMemInfo["MemTotal_bytes"])
 		} else {
-			metric.memoryTotal = float64(stats.GetMemory().GetUsageLimit())
+			metric.memoryMetrics.memoryTotal = new(float64(stats.GetMemory().GetUsageLimit()))
 		}
 
-		metric.memoryCache = float64(stats.GetMemory().GetFile()) // This is page cache
-		metric.memoryRSS = float64(stats.GetMemory().GetAnon())
-		metric.memswUsed = float64(stats.GetMemory().GetSwapUsage())
+		metric.memoryMetrics.memoryCache = new(float64(stats.GetMemory().GetFile())) // This is page cache
+		metric.memoryMetrics.memoryRSS = new(float64(stats.GetMemory().GetAnon()))
+
+		// Extended memory metrics
+		metric.extendedMemoryMetrics = &extendedMemoryMetrics{
+			memswUsed:             new(float64(stats.GetMemory().GetSwapUsage())),
+			memoryShMem:           new(float64(stats.GetMemory().GetShmem())),
+			memPgMajFaults:        new(float64(stats.GetMemory().GetPgmajfault())),
+			memWorksetRefaultFile: new(float64(stats.GetMemory().GetWorkingsetActivateFile())),
+			memWorksetRefaultAnon: new(float64(stats.GetMemory().GetWorkingsetActivateAnon())),
+		}
 		// If memory usage limit is set as "max", cgroups lib will set it to
 		// math.MaxUint64. Here we replace it with either total swap/system memory
 		if stats.GetMemory().GetSwapLimit() == math.MaxUint64 {
 			switch {
 			case c.hostMemInfo["SwapTotal_bytes"] > 0:
-				metric.memswTotal = c.hostMemInfo["SwapTotal_bytes"]
+				metric.extendedMemoryMetrics.memswTotal = new(c.hostMemInfo["SwapTotal_bytes"])
 			case c.hostMemInfo["MemTotal_bytes"] > 0:
-				metric.memswTotal = c.hostMemInfo["MemTotal_bytes"]
+				metric.extendedMemoryMetrics.memswTotal = new(c.hostMemInfo["MemTotal_bytes"])
 			default:
-				metric.memswTotal = float64(stats.GetMemory().GetSwapLimit())
+				metric.extendedMemoryMetrics.memswTotal = new(float64(stats.GetMemory().GetSwapLimit()))
 			}
 		} else {
-			metric.memswTotal = float64(stats.GetMemory().GetSwapLimit())
+			metric.extendedMemoryMetrics.memswTotal = new(float64(stats.GetMemory().GetSwapLimit()))
 		}
 
 		if stats.GetMemory().GetPSI() != nil {
-			metric.memoryPressure = float64(stats.GetMemory().GetPSI().GetFull().GetTotal()) / 1000000.0
+			memPressure := float64(stats.GetMemory().GetPSI().GetFull().GetTotal()) / 1000000.0
+			if metric.psiMetrics != nil {
+				metric.psiMetrics.memoryPressure = &memPressure
+			} else {
+				metric.psiMetrics = &psiMetrics{
+					memoryPressure: &memPressure,
+				}
+			}
 		}
 	}
 	// Get memory events
 	if stats.GetMemoryEvents() != nil {
-		metric.memoryFailCount = float64(stats.GetMemoryEvents().GetOom())
+		metric.extendedMemoryMetrics.memoryFailCount = new(float64(stats.GetMemoryEvents().GetMax()))
+		metric.extendedMemoryMetrics.memOOMKillsTotal = new(float64(stats.GetMemoryEvents().GetOomKill()))
 	}
 
 	// Get block IO stats
-	if stats.GetIo() != nil {
-		metric.blkioReadBytes = make(map[string]float64)
-		metric.blkioReadReqs = make(map[string]float64)
-		metric.blkioWriteBytes = make(map[string]float64)
-		metric.blkioWriteReqs = make(map[string]float64)
+	if stats.GetIo() != nil && len(stats.GetIo().GetUsage()) > 0 {
+		metric.blkioMetrics = &blkioMetrics{
+			blkioReadBytes:  make(map[string]*float64),
+			blkioReadReqs:   make(map[string]*float64),
+			blkioWriteBytes: make(map[string]*float64),
+			blkioWriteReqs:  make(map[string]*float64),
+		}
 
 		for _, stat := range stats.GetIo().GetUsage() {
 			devName := c.blockDevices[fmt.Sprintf("%d:%d", stat.GetMajor(), stat.GetMinor())]
-			metric.blkioReadBytes[devName] = float64(stat.GetRbytes())
-			metric.blkioReadReqs[devName] = float64(stat.GetRios())
-			metric.blkioWriteBytes[devName] = float64(stat.GetWbytes())
-			metric.blkioWriteReqs[devName] = float64(stat.GetWios())
+			metric.blkioMetrics.blkioReadBytes[devName] = new(float64(stat.GetRbytes()))
+			metric.blkioMetrics.blkioReadReqs[devName] = new(float64(stat.GetRios()))
+			metric.blkioMetrics.blkioWriteBytes[devName] = new(float64(stat.GetWbytes()))
+			metric.blkioMetrics.blkioWriteReqs[devName] = new(float64(stat.GetWios()))
 		}
 
 		if stats.GetIo().GetPSI() != nil {
-			metric.blkioPressure = float64(stats.GetIo().GetPSI().GetFull().GetTotal()) / 1000000.0
+			blkPressure := float64(stats.GetIo().GetPSI().GetFull().GetTotal()) / 1000000.0
+			if metric.psiMetrics != nil {
+				metric.psiMetrics.blkioPressure = &blkPressure
+			} else {
+				metric.psiMetrics = &psiMetrics{
+					blkioPressure: &blkPressure,
+				}
+			}
 		}
 	}
 
 	// Get RDMA stats
-	if stats.GetRdma() != nil {
-		metric.rdmaHCAHandles = make(map[string]float64)
-		metric.rdmaHCAObjects = make(map[string]float64)
+	if stats.GetRdma() != nil && len(stats.GetRdma().GetCurrent()) > 0 {
+		metric.rdmaMetrics = &rdmaMetrics{
+			rdmaHCAHandles: make(map[string]*float64),
+			rdmaHCAObjects: make(map[string]*float64),
+		}
 
 		for _, device := range stats.GetRdma().GetCurrent() {
-			metric.rdmaHCAHandles[device.GetDevice()] = float64(device.GetHcaHandles())
-			metric.rdmaHCAObjects[device.GetDevice()] = float64(device.GetHcaObjects())
+			metric.rdmaMetrics.rdmaHCAHandles[device.GetDevice()] = new(float64(device.GetHcaHandles()))
+			metric.rdmaMetrics.rdmaHCAObjects[device.GetDevice()] = new(float64(device.GetHcaObjects()))
 		}
 	}
 

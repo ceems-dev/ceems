@@ -62,17 +62,6 @@ ceems_compute_unit_memory_cache_bytes{cgrouphostname="node0",hostname="testhost-
 ceems_compute_unit_memory_cache_bytes{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009248"} 0
 ceems_compute_unit_memory_cache_bytes{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009249"} 0
 ceems_compute_unit_memory_cache_bytes{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009250"} 0
-# HELP ceems_compute_unit_memory_fail_count Memory fail count
-# TYPE ceems_compute_unit_memory_fail_count gauge
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009249"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009250"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="node0",hostname="testhost-1",manager="slurm",uuid="2009248"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="node0",hostname="testhost-1",manager="slurm",uuid="2009249"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="node0",hostname="testhost-1",manager="slurm",uuid="2009250"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009248"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009249"} 0
-ceems_compute_unit_memory_fail_count{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009250"} 0
 # HELP ceems_compute_unit_memory_rss_bytes Memory RSS used in bytes
 # TYPE ceems_compute_unit_memory_rss_bytes gauge
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="slurm",uuid="1009248"} 4.098592768e+09
@@ -106,34 +95,6 @@ ceems_compute_unit_memory_used_bytes{cgrouphostname="node0",hostname="testhost-1
 ceems_compute_unit_memory_used_bytes{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009248"} 4.111491072e+09
 ceems_compute_unit_memory_used_bytes{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009249"} 4.111491072e+09
 ceems_compute_unit_memory_used_bytes{cgrouphostname="node1",hostname="testhost-1",manager="slurm",uuid="3009250"} 4.111491072e+09
-# HELP ceems_compute_unit_rdma_hca_handles Current number of RDMA HCA handles
-# TYPE ceems_compute_unit_rdma_hca_handles gauge
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009249"} 479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009250"} 289
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="1009249"} 1479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="1009249"} 2479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009249"} 479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009250"} 289
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node0",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="2009249"} 1479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node0",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="2009249"} 2479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009249"} 479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009250"} 289
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node1",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="3009249"} 1479
-ceems_compute_unit_rdma_hca_handles{cgrouphostname="node1",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="3009249"} 2479
-# HELP ceems_compute_unit_rdma_hca_objects Current number of RDMA HCA objects
-# TYPE ceems_compute_unit_rdma_hca_objects gauge
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009249"} 479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="1009250"} 289
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="1009249"} 1479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="1009249"} 2479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009249"} 479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node0",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="2009250"} 289
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node0",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="2009249"} 1479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node0",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="2009249"} 2479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009249"} 479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node1",device="hfi1_0",hostname="testhost-1",manager="slurm",uuid="3009250"} 289
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node1",device="hfi1_1",hostname="testhost-1",manager="slurm",uuid="3009249"} 1479
-ceems_compute_unit_rdma_hca_objects{cgrouphostname="node1",device="hfi1_2",hostname="testhost-1",manager="slurm",uuid="3009249"} 2479
 # HELP ceems_compute_units Total number of jobs
 # TYPE ceems_compute_units gauge
 ceems_compute_units{hostname="testhost-1",manager="slurm"} 9

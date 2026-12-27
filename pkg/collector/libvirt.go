@@ -28,9 +28,13 @@ const (
 // CLI opts.
 var (
 	// cgroup opts.
-	libvirtCollectSwapMemoryStats = CEEMSExporterApp.Flag(
+	libvirtCollectSwapMemoryStatsDepre = CEEMSExporterApp.Flag(
 		"collector.libvirt.swap-memory-metrics",
 		"Enables collection of swap memory metrics (default: disabled)",
+	).Default("false").Hidden().Bool()
+	libvirtCollectExtendedMemoryStats = CEEMSExporterApp.Flag(
+		"collector.libvirt.memory.extended",
+		"Enables collection of extended memory metrics (default: disabled)",
 	).Default("false").Bool()
 	libvirtCollectBlkIOStats = CEEMSExporterApp.Flag(
 		"collector.libvirt.blkio-metrics",
@@ -39,6 +43,10 @@ var (
 	libvirtCollectPSIStats = CEEMSExporterApp.Flag(
 		"collector.libvirt.psi-metrics",
 		"Enables collection of PSI metrics (default: disabled)",
+	).Default("false").Bool()
+	libvirtCollectRDMAStats = CEEMSExporterApp.Flag(
+		"collector.libvirt.rdma-metrics",
+		"Enables collection of RDMA metrics (default: disabled)",
 	).Default("false").Bool()
 
 	// testing flags.
@@ -149,6 +157,11 @@ func init() {
 
 // NewLibvirtCollector returns a new libvirt collector exposing a summary of cgroups.
 func NewLibvirtCollector(logger *slog.Logger) (Collector, error) {
+	// Log deprecattion notices
+	if *libvirtCollectSwapMemoryStatsDepre {
+		logger.Warn("flag --collector.libvirt.swap-memory-metrics has been deprecated. Use --collector.libvirt.memory.extended instead")
+	}
+
 	// Get libvirt's cgroup details
 	cgroupManager, err := NewCgroupManager(libvirt, logger)
 	if err != nil {
@@ -161,9 +174,10 @@ func NewLibvirtCollector(logger *slog.Logger) (Collector, error) {
 
 	// Set cgroup options
 	opts := cgroupOpts{
-		collectSwapMemStats: *libvirtCollectSwapMemoryStats,
-		collectBlockIOStats: *libvirtCollectBlkIOStats,
-		collectPSIStats:     *libvirtCollectPSIStats,
+		collectExtendedMemStats: *libvirtCollectSwapMemoryStatsDepre || *libvirtCollectExtendedMemoryStats,
+		collectBlockIOStats:     *libvirtCollectBlkIOStats,
+		collectPSIStats:         *libvirtCollectPSIStats,
+		collectRDMAStats:        *libvirtCollectRDMAStats,
 	}
 
 	// Start new instance of cgroupCollector

@@ -4,30 +4,40 @@ ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostnam
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 3.25280768e+08
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 3.25280768e+08
 ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 3.25280768e+08
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+ceems_compute_unit_blkio_read_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
 # HELP ceems_compute_unit_blkio_read_total_requests Total block IO read requests
 # TYPE ceems_compute_unit_blkio_read_total_requests gauge
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 10957
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 10957
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 10957
 ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 10957
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+ceems_compute_unit_blkio_read_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
 # HELP ceems_compute_unit_blkio_write_total_bytes Total block IO write bytes
 # TYPE ceems_compute_unit_blkio_write_total_bytes gauge
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 3.088384e+07
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 3.088384e+07
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 3.088384e+07
 ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 3.088384e+07
+ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+ceems_compute_unit_blkio_write_total_bytes{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
 # HELP ceems_compute_unit_blkio_write_total_requests Total block IO write requests
 # TYPE ceems_compute_unit_blkio_write_total_requests gauge
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 4803
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 4803
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 4803
 ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sdc",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 4803
-# HELP ceems_compute_unit_cpu_psi_seconds Total CPU PSI in seconds
-# TYPE ceems_compute_unit_cpu_psi_seconds gauge
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
-ceems_compute_unit_cpu_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
+ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+ceems_compute_unit_blkio_write_total_requests{cgrouphostname="",device="sr0",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
 # HELP ceems_compute_unit_cpu_system_seconds_total Total job CPU system seconds
 # TYPE ceems_compute_unit_cpu_system_seconds_total counter
 ceems_compute_unit_cpu_system_seconds_total{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0.45
@@ -76,18 +86,30 @@ ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",man
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
 ceems_compute_unit_memory_fail_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
-# HELP ceems_compute_unit_memory_psi_seconds Total memory PSI in seconds
-# TYPE ceems_compute_unit_memory_psi_seconds gauge
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
-ceems_compute_unit_memory_psi_seconds{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
+# HELP ceems_compute_unit_memory_oom_kills_count Processes terminated by the kernel Out-Of-Memory (OOM) killer count
+# TYPE ceems_compute_unit_memory_oom_kills_count gauge
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+ceems_compute_unit_memory_oom_kills_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
+# HELP ceems_compute_unit_memory_pgmajfault_count Total number of major page faults requiring disk I/O
+# TYPE ceems_compute_unit_memory_pgmajfault_count gauge
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 33
+ceems_compute_unit_memory_pgmajfault_count{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 33
 # HELP ceems_compute_unit_memory_rss_bytes Memory RSS used in bytes
 # TYPE ceems_compute_unit_memory_rss_bytes gauge
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 1.0407936e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 1.0407936e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 1.0407936e+07
 ceems_compute_unit_memory_rss_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 1.0407936e+07
+# HELP ceems_compute_unit_memory_shmem_bytes Memory used by shared memory (shmem) and tmpfs filesystems
+# TYPE ceems_compute_unit_memory_shmem_bytes gauge
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="4de89c5b-50d7-4d30-a630-14e135380fe8"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="57f2d45e-8ddf-4338-91df-62d0044ff1b5"} 0
+ceems_compute_unit_memory_shmem_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="b674a0a2-c300-4dc6-8c9c-65df16da6d69"} 0
 # HELP ceems_compute_unit_memory_total_bytes Memory total in bytes
 # TYPE ceems_compute_unit_memory_total_bytes gauge
 ceems_compute_unit_memory_total_bytes{cgrouphostname="",hostname="testhost-1",manager="libvirt",uuid="2896bdd5-dbc2-4339-9d8e-ddd838bf35d3"} 2.01362030592e+11

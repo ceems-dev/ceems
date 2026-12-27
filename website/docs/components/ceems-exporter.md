@@ -302,6 +302,7 @@ Currently, the list of job related metrics exported by SLURM exporter are as fol
 - Job current memory and swap usage
 - Job current memory and swap usage hits limits
 - Job total memory and swap limit
+- Job page major faults
 - Job CPU and memory pressures
 - Job maximum RDMA HCA handles
 - Job maximum RDMA HCA objects
@@ -342,6 +343,7 @@ Currently, the list of job related metrics exported by SLURM exporter are as fol
 - Job current memory and swap usage
 - Job current memory and swap usage hits limits
 - Job total memory and swap limit
+- Job page major faults
 - Job CPU and memory pressures
 - Job maximum RDMA HCA handles
 - Job maximum RDMA HCA objects
@@ -390,6 +392,7 @@ Currently, the list of metrics exported by Libvirt exporter are as follows:
 - Instance current memory and swap usage
 - Instance current memory and swap usage hits limits
 - Instance total memory and swap limit
+- Instance page major faults
 - Instance block IO read and write bytes
 - Instance block IO read and write requests
 - Instance CPU, memory and IO pressures
@@ -435,6 +438,7 @@ Currently, the list of metrics exported by Libvirt exporter are as follows:
 - Pod current memory and swap usage
 - Pod current memory and swap usage hits limits
 - Pod total memory and swap limit
+- Pod page major faults
 - Pod block IO read and write bytes
 - Pod block IO read and write requests
 - Pod CPU, memory and IO pressures
