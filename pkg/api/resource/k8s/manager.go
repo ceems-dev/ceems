@@ -210,7 +210,7 @@ func (k *k8sManager) fetchPods(
 		var status string
 
 		// Check Pod phase to determine if pod is running or not
-		switch pod.Status.Phase {
+		switch pod.Status.Phase { //nolint:exhaustive
 		// Pod can be in Running state and still have errored containers
 		// The typical CrashBackLoopOff in kubectl output is a result of
 		// pod in Running phase but containers cannot be started.
@@ -277,9 +277,6 @@ func (k *k8sManager) fetchPods(
 			status = string(pod.Status.Phase)
 		case v1.PodPending:
 			status = string(v1.PodPending)
-			elapsedTime = notAvailable
-		case v1.PodUnknown:
-			status = string(v1.PodUnknown)
 			elapsedTime = notAvailable
 		default:
 			status = "Unknown"
